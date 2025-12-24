@@ -69,6 +69,7 @@
     <!-- HALAMAN 0: LANDING PAGE (Langsung Tampil) -->
     <div id="landing-screen" class="flex-1 flex flex-col items-center justify-center p-4 z-50 absolute inset-0 overflow-y-auto">
         <div class="landing-container bg-white/90 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-2xl w-full max-w-5xl border-4 border-indigo-400 text-center animate-bounce-in">
+            <p class="text-indigo-400 text-lg sm:text-xl font-bold mb-1 drop-shadow-sm">Selamat Datang Di</p>
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-indigo-600 mb-2 tracking-wide drop-shadow-sm uppercase">APLIKASI BALAP LARI PAI</h1>
             <p class="text-gray-500 font-medium mb-6 text-sm sm:text-base">Pilih Kelasmu untuk Memulai Petualangan!</p>
             
@@ -83,25 +84,25 @@
                 </button>
 
                 <!-- Tombol Kelas 2 -->
-                <button onclick="selectClass('Kelas 2')" class="hover-scale group bg-gradient-to-b from-teal-400 to-teal-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-teal-700 active:border-b-0 active:translate-y-1 w-full">
+                <a href="kelas2.html" class="hover-scale group bg-gradient-to-b from-teal-400 to-teal-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-teal-700 active:border-b-0 active:translate-y-1 w-full">
                     <div class="class-icon text-3xl sm:text-5xl mb-2 animate-float" style="animation-delay: 0.2s;"><i class="fas fa-book-reader"></i></div>
                     <h2 class="text-lg sm:text-2xl font-bold shadow-black drop-shadow-md">KELAS 2</h2>
                     <p class="text-[10px] sm:text-xs mt-1 opacity-90">Fase A - Lanjutan</p>
-                </button>
+                </a>
 
                 <!-- Tombol Kelas 3 -->
-                <button onclick="selectClass('Kelas 3')" class="hover-scale group bg-gradient-to-b from-blue-400 to-blue-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 w-full">
+                <a href="kelas3.html" class="hover-scale group bg-gradient-to-b from-blue-400 to-blue-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 w-full">
                     <div class="class-icon text-3xl sm:text-5xl mb-2 animate-float" style="animation-delay: 0.4s;"><i class="fas fa-book-open"></i></div>
                     <h2 class="text-lg sm:text-2xl font-bold shadow-black drop-shadow-md">KELAS 3</h2>
                     <p class="text-[10px] sm:text-xs mt-1 opacity-90">Fase B - Dasar</p>
-                </button>
+                </a>
 
                 <!-- Tombol Kelas 4 -->
-                <button onclick="selectClass('Kelas 4')" class="hover-scale group bg-gradient-to-b from-indigo-400 to-indigo-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-indigo-700 active:border-b-0 active:translate-y-1 w-full">
+                <a href="kelas4.html" class="hover-scale group bg-gradient-to-b from-indigo-400 to-indigo-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-indigo-700 active:border-b-0 active:translate-y-1 w-full">
                     <div class="class-icon text-3xl sm:text-5xl mb-2 animate-float" style="animation-delay: 0.6s;"><i class="fas fa-user-graduate"></i></div>
                     <h2 class="text-lg sm:text-2xl font-bold shadow-black drop-shadow-md">KELAS 4</h2>
                     <p class="text-[10px] sm:text-xs mt-1 opacity-90">Fase B - Menengah</p>
-                </button>
+                </a>
 
                 <!-- Tombol Kelas 5 -->
                 <button onclick="selectClass('Kelas 5')" class="hover-scale group bg-gradient-to-b from-purple-400 to-purple-500 text-white rounded-xl sm:rounded-2xl p-5 relative overflow-hidden border-b-4 border-purple-700 active:border-b-0 active:translate-y-1 w-full">
@@ -238,8 +239,8 @@
         var FINISH_LINE = 92;
         var landingScreen = document.getElementById('landing-screen'), playerSelectScreen = document.getElementById('player-select-screen'), setupScreen = document.getElementById('setup-screen'), gameScreen = document.getElementById('game-screen'), resultScreen = document.getElementById('result-screen'), chapterSelect = document.getElementById('chapter-select'), startBtn = document.getElementById('start-btn');
 
-        // --- DATA SOAL STATIS (TEMPLATE UNTUK MELENGKAPI) ---
-        // Soal Umum Kelas 1-3 (Fase A) - 20 Soal
+        // --- DATA SOAL STATIS (TEMPLATE UNTUK MELENGKAPI KELAS 2,3,4) ---
+        // Soal Umum Kelas 1-3 (Fase A)
         var SOAL_FASE_A = [
             { q: "Kitab suci umat Islam adalah...", options: ["Injil", "Al-Qur'an", "Taurat", "Zabur"], a: 1 },
             { q: "Rukun Islam ada...", options: ["3", "4", "5", "6"], a: 2 },
@@ -263,7 +264,7 @@
             { q: "Agama kita adalah...", options: ["Islam", "Kristen", "Hindu", "Budha"], a: 0 }
         ];
 
-        // Soal Umum Kelas 4 (Fase B) - 20 Soal
+        // Soal Umum Kelas 4 (Fase B)
         var SOAL_FASE_B = [
             { q: "Malaikat penyampai wahyu adalah...", options: ["Jibril", "Mikail", "Israfil", "Izrail"], a: 0 },
             { q: "Nabi yang memiliki mukjizat membelah lautan adalah...", options: ["Nabi Ibrahim", "Nabi Musa", "Nabi Isa", "Nabi Nuh"], a: 1 },
@@ -325,30 +326,450 @@
             },
             "Kelas 1": {
                  "Pendidikan Agama Islam": {
-                    "Bab 1: Aku Cinta Al-Qur'an": SOAL_FASE_A,
-                    "Bab 2: Mengenal Rukun Iman": SOAL_FASE_A,
-                    "Bab 3: Aku Suka Membaca Basmalah": SOAL_FASE_A,
-                    "Bab 4: Mengenal Rukun Islam": SOAL_FASE_A,
-                    "Bab 5: Nabi dan Rasul Panutanku": SOAL_FASE_A,
-                    "Bab 6: Al-Qur'an Pedoman Hidupku": SOAL_FASE_A,
-                    "Bab 7: Kasih Sayang terhadap Sesama": SOAL_FASE_A,
-                    "Bab 8: Aku Suka Berterima Kasih": SOAL_FASE_A,
-                    "Bab 9: Hidup Bersih": SOAL_FASE_A,
-                    "Bab 10: Nabi Adam a.s. Manusia Pertama": SOAL_FASE_A
+                    "Bab 1: Aku Cinta Al-Qur'an": [
+                        { q: "Kitab suci umat Islam adalah ....", options: ["Injil", "Al-Qur'an", "Taurat"], a: 1 },
+                        { q: "Membaca Al-Qur'an akan mendapat ....", options: ["Pahala", "Dosa", "Hadiah mainan"], a: 0 },
+                        { q: "Al-Qur'an ditulis menggunakan huruf ....", options: ["Latin", "Hijaiah", "Jawa"], a: 1 },
+                        { q: "Jumlah huruf hijaiah ada ....", options: ["26", "28", "10"], a: 1 },
+                        { q: "Tanda baca pada huruf hijaiah disebut ....", options: ["Harakat", "Tanda seru", "Tanda tanya"], a: 0 },
+                        { q: "Harakat yang berbunyi 'a' disebut ....", options: ["Kasrah", "Dammah", "Fathah"], a: 2 },
+                        { q: "Harakat Kasrah berbunyi ....", options: ["a", "i", "u"], a: 1 },
+                        { q: "Harakat Dammah berbunyi ....", options: ["a", "i", "u"], a: 2 },
+                        { q: "Huruf 'Ba' jika diberi harakat kasrah dibaca ....", options: ["Ba", "Bi", "Bu"], a: 1 },
+                        { q: "Huruf 'Ta' jika diberi harakat dammah dibaca ....", options: ["Ta", "Ti", "Tu"], a: 2 },
+                        { q: "Surah pertama dalam Al-Qur'an adalah surah ....", options: ["Al-Ikhlas", "An-Nas", "Al-Fatihah"], a: 2 },
+                        { q: "Al-Fatihah artinya ....", options: ["Pembukaan", "Penutupan", "Pertolongan"], a: 0 },
+                        { q: "Jumlah ayat dalam surah Al-Fatihah adalah ....", options: ["5 ayat", "6 ayat", "7 ayat"], a: 2 },
+                        { q: "Surah Al-Fatihah wajib dibaca ketika kita sedang ....", options: ["Tidur", "Salat", "Makan"], a: 1 },
+                        { q: "\"Alhamdulillahi rabbil ...\" Lanjutan ayat tersebut adalah ....", options: ["'Alamin", "Rahim", "Din"], a: 0 },
+                        { q: "\"Maliki yaumid ...\" Lanjutan ayat tersebut adalah ....", options: ["Din", "Nas", "Falaq"], a: 0 },
+                        { q: "Huruf 'Jim' dilambangkan dengan ....", options: ["ج", "ح", "خ"], a: 0 },
+                        { q: "Huruf 'Alif' adalah huruf hijaiah yang ke ....", options: ["1", "2", "3"], a: 0 },
+                        { q: "Agar lancar membaca Al-Qur'an kita harus rajin ....", options: ["Bermain", "Mengaji", "Tidur"], a: 1 },
+                        { q: "Orang yang gemar membaca Al-Qur'an akan disayang oleh ....", options: ["Allah Swt.", "Teman", "Tetangga"], a: 0 }
+                    ],
+                    "Bab 2: Mengenal Rukun Iman": [
+                        { q: "Iman artinya ....", options: ["Tahu", "Percaya", "Melihat"], a: 1 },
+                        { q: "Jumlah Rukun Iman ada ....", options: ["4", "5", "6"], a: 2 },
+                        { q: "Rukun Iman yang pertama adalah iman kepada ....", options: ["Malaikat", "Allah Swt.", "Rasul"], a: 1 },
+                        { q: "Pencipta alam semesta beserta isinya adalah ....", options: ["Allah Swt.", "Manusia", "Malaikat"], a: 0 },
+                        { q: "Kita harus yakin bahwa Allah Swt. itu ....", options: ["Ada", "Tidur", "Tidak melihat"], a: 0 },
+                        { q: "Gunung, laut, dan pohon adalah ciptaan ....", options: ["Manusia", "Allah Swt.", "Robot"], a: 1 },
+                        { q: "Meja, kursi, dan lemari adalah buatan ....", options: ["Allah Swt.", "Manusia", "Tumbuhan"], a: 1 },
+                        { q: "Rukun Iman yang kedua adalah iman kepada ....", options: ["Malaikat", "Kitab", "Rasul"], a: 0 },
+                        { q: "Rukun Iman yang ketiga adalah iman kepada ....", options: ["Rasul", "Kitab-kitab Allah", "Hari Kiamat"], a: 1 },
+                        { q: "Rukun Iman yang keempat adalah iman kepada ....", options: ["Rasul", "Malaikat", "Allah"], a: 0 },
+                        { q: "Nabi Muhammad saw. adalah utusan ....", options: ["Raja", "Allah Swt.", "Malaikat"], a: 1 },
+                        { q: "Rasulullah artinya ....", options: ["Utusan Allah", "Teman Allah", "Saudara Allah"], a: 0 },
+                        { q: "Panutan umat Islam adalah Nabi ....", options: ["Isa a.s.", "Musa a.s.", "Muhammad saw."], a: 2 },
+                        { q: "Bukti kita cinta kepada Allah adalah dengan merawat ....", options: ["Mainan", "Ciptaan-Nya", "Rumah"], a: 1 },
+                        { q: "Jika melihat tanaman layu, sebaiknya kita ....", options: ["Membiarkannya", "Menginjaknya", "Menyiramnya"], a: 2 },
+                        { q: "Anggota badan kita yang sempurna adalah pemberian ....", options: ["Orang tua", "Allah Swt.", "Dokter"], a: 1 },
+                        { q: "Cara mencintai Rasul adalah dengan mencontoh ....", options: ["Pakaiannya", "Perilakunya", "Hartanya"], a: 1 },
+                        { q: "Nabi Muhammad saw. mengajarkan kita untuk gemar ....", options: ["Marah", "Bersedekah", "Berbohong"], a: 1 },
+                        { q: "Mata digunakan untuk melihat hal-hal yang ....", options: ["Buruk", "Baik", "Jahat"], a: 1 },
+                        { q: "Rukun Iman harus kita ....", options: ["Hafalkan dan yakini", "Lupakan", "Abaikan"], a: 0 }
+                    ],
+                    "Bab 3: Aku Suka Membaca Basmalah dan Hamdalah": [
+                        { q: "Sebelum memulai kegiatan sebaiknya kita membaca ....", options: ["Hamdalah", "Basmalah", "Takbir"], a: 1 },
+                        { q: "Bunyi bacaan Basmalah adalah ....", options: ["Alhamdulillah", "Bismillahir-rahmanir-rahim", "Allahu Akbar"], a: 1 },
+                        { q: "Basmalah artinya \"Dengan nama Allah Yang Maha Pengasih, Maha ....\"", options: ["Penyayang", "Perkasa", "Adil"], a: 0 },
+                        { q: "Setelah selesai melakukan kegiatan kita membaca ....", options: ["Basmalah", "Hamdalah", "Istighfar"], a: 1 },
+                        { q: "Bunyi bacaan Hamdalah adalah ....", options: ["Bismillah", "Alhamdulillahi rabbil 'alamin", "Subhanallah"], a: 1 },
+                        { q: "Hamdalah artinya \"Segala puji bagi ...., Tuhan seluruh alam.\"", options: ["Manusia", "Malaikat", "Allah"], a: 2 },
+                        { q: "Membaca basmalah akan membuat kegiatan kita mendapat ....", options: ["Hadiah", "Berkah", "Masalah"], a: 1 },
+                        { q: "Saat akan makan kita harus membaca ....", options: ["Hamdalah", "Basmalah", "Tahlil"], a: 1 },
+                        { q: "Setelah kenyang makan kita mengucapkan ....", options: ["Basmalah", "Hamdalah", "Takbir"], a: 1 },
+                        { q: "Anak yang santun jika berangkat sekolah selalu ....", options: ["Lari", "Menangis", "Berpamitan"], a: 2 },
+                        { q: "Saat berpamitan kepada orang tua, kita mencium ....", options: ["Pipi", "Tangan", "Kaki"], a: 1 },
+                        { q: "Kepada guru di sekolah kita harus bersikap ....", options: ["Santun", "Galak", "Nakal"], a: 0 },
+                        { q: "Allah memberikan kita nikmat yang ....", options: ["Sedikit", "Banyak", "Kurang"], a: 1 },
+                        { q: "Mata, hidung, dan mulut adalah contoh ....", options: ["Nikmat Allah", "Mainan", "Hiasan"], a: 0 },
+                        { q: "Cara bersyukur kepada Allah adalah dengan mengucapkan ....", options: ["Astaghfirullah", "Alhamdulillah", "Masyaallah"], a: 1 },
+                        { q: "Selain membaca hamdalah, bersyukur juga dilakukan dengan memperbanyak ....", options: ["Tidur", "Makan", "Amal ibadah"], a: 2 },
+                        { q: "Jika kita bersyukur, Allah akan ... nikmat-Nya.", options: ["Menambah", "Mengurangi", "Mengambil"], a: 0 },
+                        { q: "Teman memberi kita hadiah, kita mengucapkan ....", options: ["Diam saja", "Terima kasih", "Biarin"], a: 1 },
+                        { q: "Ahmad anak yang santun, ia berbicara dengan ....", options: ["Teriak-teriak", "Kasar", "Lembut dan sopan"], a: 2 },
+                        { q: "Perilaku bersyukur adalah perilaku yang ....", options: ["Terpuji", "Tercela", "Buruk"], a: 0 }
+                    ],
+                    "Bab 4: Mengenal Rukun Islam": [
+                        { q: "Jumlah Rukun Islam ada ....", options: ["3", "5", "6"], a: 1 },
+                        { q: "Rukun Islam wajib dilaksanakan oleh orang ....", options: ["Islam", "Kristen", "Hindu"], a: 0 },
+                        { q: "Rukun Islam yang pertama adalah ....", options: ["Salat", "Puasa", "Syahadat"], a: 2 },
+                        { q: "Syahadat artinya ....", options: ["Kesaksian", "Perjanjian", "Permohonan"], a: 0 },
+                        { q: "Syahadat dibagi menjadi dua, yaitu Syahadat Tauhid dan Syahadat ....", options: ["Rasul", "Nabi", "Malaikat"], a: 0 },
+                        { q: "Bunyi Syahadat Tauhid adalah ....", options: ["Asyhadu alla ilaha illallah", "Wa asyhadu anna Muhammadar rasulullah", "Allahu Akbar"], a: 0 },
+                        { q: "Syahadat Tauhid artinya bersaksi bahwa tidak ada Tuhan selain ....", options: ["Nabi", "Malaikat", "Allah"], a: 2 },
+                        { q: "Bunyi Syahadat Rasul adalah ....", options: ["La ilaha illallah", "Wa asyhadu anna Muhammadar rasulullah", "Alhamdulillah"], a: 1 },
+                        { q: "Syahadat Rasul artinya bersaksi bahwa Nabi Muhammad adalah ....", options: ["Tuhan", "Utusan Allah", "Malaikat"], a: 1 },
+                        { q: "Rukun Islam yang kedua adalah ....", options: ["Zakat", "Salat", "Haji"], a: 1 },
+                        { q: "Umat Islam wajib melaksanakan salat ... kali dalam sehari.", options: ["3", "4", "5"], a: 2 },
+                        { q: "Rukun Islam yang ketiga adalah ....", options: ["Puasa", "Zakat", "Haji"], a: 1 },
+                        { q: "Membayar zakat bertujuan untuk membantu orang ....", options: ["Kaya", "Miskin", "Sehat"], a: 1 },
+                        { q: "Rukun Islam yang keempat adalah ....", options: ["Puasa", "Salat", "Syahadat"], a: 0 },
+                        { q: "Umat Islam berpuasa pada bulan ....", options: ["Syawal", "Ramadan", "Muharram"], a: 1 },
+                        { q: "Rukun Islam yang kelima adalah ....", options: ["Haji", "Umrah", "Sedekah"], a: 0 },
+                        { q: "Ibadah Haji dilaksanakan di kota ....", options: ["Madinah", "Makkah", "Jeddah"], a: 1 },
+                        { q: "Haji wajib dilakukan bagi orang yang ....", options: ["Sakit", "Mampu", "Malas"], a: 1 },
+                        { q: "Orang yang baru masuk Islam harus membaca ....", options: ["Al-Fatihah", "Syahadat", "Doa tidur"], a: 1 },
+                        { q: "\"Asyhadu\" artinya ....", options: ["Aku bersaksi", "Aku melihat", "Aku mendengar"], a: 0 }
+                    ],
+                    "Bab 5: Nabi dan Rasul Panutanku": [
+                        { q: "Jumlah Nabi dan Rasul yang wajib diketahui ada ....", options: ["10", "25", "99"], a: 1 },
+                        { q: "Nabi dan Rasul adalah utusan ....", options: ["Malaikat", "Raja", "Allah Swt."], a: 2 },
+                        { q: "Iman kepada Nabi dan Rasul adalah Rukun Iman ke ....", options: ["3", "4", "5"], a: 1 },
+                        { q: "Perbedaan Nabi dan Rasul adalah Rasul wajib menyampaikan wahyu kepada ....", options: ["Keluarganya saja", "Dirinya sendiri", "Umatnya"], a: 2 },
+                        { q: "Nabi pertama adalah Nabi ....", options: ["Nuh a.s.", "Adam a.s.", "Ibrahim a.s."], a: 1 },
+                        { q: "Nabi terakhir (penutup) adalah Nabi ....", options: ["Isa a.s.", "Musa a.s.", "Muhammad saw."], a: 2 },
+                        { q: "Mukjizat adalah kejadian luar biasa yang diberikan Allah kepada ....", options: ["Manusia biasa", "Nabi dan Rasul", "Jin"], a: 1 },
+                        { q: "Mukjizat Nabi Nuh a.s. adalah ....", options: ["Membuat kapal besar", "Tongkat jadi ular", "Tidak hangus dibakar"], a: 0 },
+                        { q: "Mukjizat Nabi Musa a.s. adalah ....", options: ["Membelah bulan", "Tongkat menjadi ular besar", "Menghidupkan orang mati"], a: 1 },
+                        { q: "Mukjizat terbesar Nabi Muhammad saw. adalah ....", options: ["Al-Qur'an", "Tongkat sakti", "Kapal terbang"], a: 0 },
+                        { q: "Nabi Muhammad saw. mendapat gelar Al-Amin yang artinya ....", options: ["Dapat dipercaya", "Cerdas", "Kuat"], a: 0 },
+                        { q: "Sifat wajib bagi Rasul ada 4, salah satunya \"Siddiq\" yang artinya ....", options: ["Jujur", "Bohong", "Khianat"], a: 0 },
+                        { q: "Nabi dan Rasul selalu hidup dengan ....", options: ["Mewah", "Sederhana", "Sombong"], a: 1 },
+                        { q: "Ahmad menyisihkan uang sakunya untuk ditabung. Ahmad meneladani sikap ....", options: ["Boros", "Hemat/Sederhana", "Pelit"], a: 1 },
+                        { q: "Nabi Nuh a.s. menyelamatkan umatnya dari bencana ....", options: ["Gempa bumi", "Banjir besar", "Kebakaran"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. tidak hangus ketika ....", options: ["Dibakar api", "Tenggelam", "Jatuh"], a: 0 },
+                        { q: "Ulul Azmi adalah gelar bagi Rasul yang memiliki ....", options: ["Harta banyak", "Kesabaran luar biasa", "Anak banyak"], a: 1 },
+                        { q: "Berikut ini yang bukan termasuk Rasul Ulul Azmi adalah ....", options: ["Nabi Nuh a.s.", "Nabi Musa a.s.", "Nabi Adam a.s."], a: 2 },
+                        { q: "Kita meneladani Nabi dengan cara berbuat ....", options: ["Jahat", "Baik", "Curang"], a: 1 },
+                        { q: "Nabi Muhammad saw. lahir di kota ....", options: ["Madinah", "Makkah", "Mesir"], a: 1 }
+                    ],
+                    "Bab 6: Al-Qur'an Pedoman Hidupku": [
+                        { q: "Huruf Hijaiah yang bertanda \"Fathatain\" (garis dua di atas) berbunyi ....", options: ["an", "in", "un"], a: 0 },
+                        { q: "Huruf Hijaiah yang bertanda \"Kasratain\" (garis dua di bawah) berbunyi ....", options: ["an", "in", "un"], a: 1 },
+                        { q: "Huruf Hijaiah yang bertanda \"Dammatain\" berbunyi ....", options: ["an", "in", "un"], a: 2 },
+                        { q: "Tanda baca \"Sukun\" (mati) dilambangkan dengan bentuk ....", options: ["Bulatan kecil di atas huruf", "Garis di bawah", "Garis di atas"], a: 0 },
+                        { q: "Tanda baca \"Tasydid\" (dobel) bentuknya seperti ....", options: ["Huruf w kecil di atas", "Bulatan kecil", "Garis miring"], a: 0 },
+                        { q: "Huruf 'Ba' jika diberi tasydid dan fathah dibaca ....", options: ["abba", "bib", "bub"], a: 0 },
+                        { q: "Surah Al-Ikhlas terdiri dari ... ayat.", options: ["3", "4", "5"], a: 1 },
+                        { q: "Al-Ikhlas artinya ....", options: ["Pembukaan", "Pertolongan", "Memurnikan Keesaan Allah (Bersih Hati)"], a: 2 },
+                        { q: "Surah Al-Ikhlas diturunkan di kota ....", options: ["Madinah", "Makkah", "Jeddah"], a: 1 },
+                        { q: "\"Qul huwallahu ...\" Lanjutan ayat tersebut adalah ....", options: ["Ahad", "Somad", "Ikhlas"], a: 0 },
+                        { q: "\"Allahus ...\" Lanjutan ayat tersebut adalah ....", options: ["Somad", "Ahad", "Yulad"], a: 0 },
+                        { q: "\"Lam yalid wa lam ...\" Lanjutan ayat tersebut adalah ....", options: ["Yakun", "Yulad", "Ahad"], a: 1 },
+                        { q: "Surah Al-Ikhlas menjelaskan bahwa Allah itu Maha ....", options: ["Esa (Satu)", "Dua", "Banyak"], a: 0 },
+                        { q: "Esa artinya ....", options: ["Satu", "Dua", "Tiga"], a: 0 },
+                        { q: "Allah tidak beranak dan tidak ....", options: ["Tidur", "Diperanakkan", "Makan"], a: 1 },
+                        { q: "Kita hanya boleh menyembah kepada ....", options: ["Patung", "Matahari", "Allah Swt."], a: 2 },
+                        { q: "Tempat meminta segala sesuatu hanyalah kepada ....", options: ["Allah Swt.", "Teman", "Pohon besar"], a: 0 },
+                        { q: "Pesan pokok surah Al-Ikhlas adalah tentang ....", options: ["Kisah Nabi", "Keesaan Allah", "Hari Kiamat"], a: 1 },
+                        { q: "\"Walam yakun lahu kufuwan ...\" Lanjutan ayatnya adalah ....", options: ["Ahad", "Somad", "Yulad"], a: 0 },
+                        { q: "Rajin membaca Al-Qur'an membuat hati menjadi ....", options: ["Gelisah", "Tenang", "Takut"], a: 1 }
+                    ],
+                    "Bab 7: Kasih Sayang terhadap Sesama": [
+                        { q: "Asmaul Husna artinya nama-nama Allah yang ....", options: ["Buruk", "Baik", "Aneh"], a: 1 },
+                        { q: "Jumlah Asmaul Husna ada ....", options: ["10", "25", "99"], a: 2 },
+                        { q: "Ar-Rahman artinya Allah Maha ....", options: ["Penyayang", "Pengasih", "Merajai"], a: 1 },
+                        { q: "Ar-Rahim artinya Allah Maha ....", options: ["Pengasih", "Penyayang", "Pencipta"], a: 1 },
+                        { q: "Allah mengasihi semua makhluk-Nya di ....", options: ["Dunia", "Akhirat saja", "Rumah"], a: 0 },
+                        { q: "Allah menyayangi hamba-Nya yang ....", options: ["Malas", "Beriman", "Jahat"], a: 1 },
+                        { q: "Jika kita ingin disayang Allah, kita harus rajin ....", options: ["Beribadah", "Bermain", "Tidur"], a: 0 },
+                        { q: "Nabi Muhammad saw. sangat ... kepada umatnya.", options: ["Membenci", "Menyayangi", "Marah"], a: 1 },
+                        { q: "Terhadap teman yang berbeda agama, kita harus ....", options: ["Memusuhinya", "Menyayangi dan menghormati", "Mengejek"], a: 1 },
+                        { q: "Jika ada teman yang jatuh, sikap kita adalah ....", options: ["Menertawakan", "Menolong", "Membiarkan"], a: 1 },
+                        { q: "Kasih sayang harus kita berikan kepada ....", options: ["Teman kaya saja", "Semua makhluk ciptaan Allah", "Diri sendiri saja"], a: 1 },
+                        { q: "Contoh sikap kasih sayang di rumah adalah ....", options: ["Membentak adik", "Membantu ibu", "Merebut mainan kakak"], a: 1 },
+                        { q: "Ar-Rahman dan Ar-Rahim dibaca ketika kita ....", options: ["Berdoa", "Berlari", "Bertengkar"], a: 0 },
+                        { q: "Nabi Muhammad pernah menyuapi pengemis buta yang ....", options: ["Memujinya", "Membencinya", "Saudaranya"], a: 1 },
+                        { q: "Sikap Rasulullah kepada orang yang membencinya adalah ....", options: ["Membalas jahat", "Tetap berbuat baik", "Lari"], a: 1 },
+                        { q: "Kita tidak boleh ... teman dalam bergaul. ", options: ["Memilih-milih", "Menolong", "Menyapa"], a: 0 },
+                        { q: "Sesama muslim adalah ....", options: ["Musuh", "Saudara", "Orang asing"], a: 1 },
+                        { q: "Manusia diciptakan berbeda-beda agar saling ....", options: ["Bermusuhan", "Mengejek", "Mengenal dan menyayangi"], a: 2 },
+                        { q: "Bukti cinta kepada Nabi Muhammad adalah dengan membaca ....", options: ["Koran", "Selawat", "Komik"], a: 1 },
+                        { q: "Sifat kasih sayang akan menciptakan hidup yang ....", options: ["Damai", "Kacau", "Sedih"], a: 0 }
+                    ],
+                    "Bab 8: Aku Suka Berterima Kasih dan Disiplin": [
+                        { q: "Jika kita diberi bantuan oleh orang lain, kita harus mengucapkan ....", options: ["Maaf", "Terima kasih", "Tolong"], a: 1 },
+                        { q: "Manusia adalah makhluk sosial, artinya ....", options: ["Bisa hidup sendiri", "Tidak butuh orang lain", "Membutuhkan bantuan orang lain"], a: 2 },
+                        { q: "Berterima kasih kepada Allah disebut ....", options: ["Bersyukur", "Berdoa", "Berzikir"], a: 0 },
+                        { q: "Kepada orang tua yang merawat kita, kita harus ....", options: ["Marah", "Berterima kasih", "Cuek"], a: 1 },
+                        { q: "Berjabat tangan sebaiknya menggunakan tangan ....", options: ["Kiri", "Kanan", "Kedua tangan"], a: 1 },
+                        { q: "Saat mengucapkan terima kasih, wajah kita harus ....", options: ["Cemberut", "Marah", "Tersenyum"], a: 2 },
+                        { q: "Kepada guru yang telah mengajari kita, kita harus ....", options: ["Melupakan", "Berterima kasih dan hormat", "Menjauhi"], a: 1 },
+                        { q: "Disiplin artinya patuh dan taat pada ....", options: ["Aturan", "Teman", "Keinginan sendiri"], a: 0 },
+                        { q: "Contoh sikap disiplin waktu adalah ....", options: ["Datang terlambat ke sekolah", "Bangun tidur tepat waktu", "Tidur larut malam"], a: 1 },
+                        { q: "Salat lima waktu harus dikerjakan dengan ....", options: ["Sembarangan", "Tertib dan tepat waktu", "Cepat-cepat"], a: 1 },
+                        { q: "Menepati janji adalah ciri anak yang ....", options: ["Disiplin", "Pembohong", "Malas"], a: 0 },
+                        { q: "Memakai seragam sekolah harus sesuai dengan ....", options: ["Selera", "Aturan sekolah", "Warna kesukaan"], a: 1 },
+                        { q: "Anak yang disiplin akan menjadi anak yang ....", options: ["Bodoh", "Sukses dan percaya diri", "Rugi"], a: 1 },
+                        { q: "Kegiatan pramuka melatih kita untuk ....", options: ["Manja", "Disiplin", "Nakal"], a: 1 },
+                        { q: "Sebelum masuk kelas, siswa berbaris dengan ....", options: ["Rapi", "Berantakan", "Dorong-dorongan"], a: 0 },
+                        { q: "Jika berjanji harus ....", options: ["Diingkari", "Ditepati", "Dilupakan"], a: 1 },
+                        { q: "Merapikan tempat tidur setelah bangun adalah contoh disiplin di ....", options: ["Sekolah", "Rumah", "Jalan"], a: 1 },
+                        { q: "Berterima kasih termasuk perbuatan ....", options: ["Tercela", "Terpuji", "Sia-sia"], a: 1 },
+                        { q: "Kita berterima kasih kepada teman karena teman telah ....", options: ["Mengganggu", "Menolong", "Memukul"], a: 1 },
+                        { q: "Ucapan terima kasih adalah wujud ....", options: ["Penghargaan", "Hinaan", "Paksaan"], a: 0 }
+                    ],
+                    "Bab 9: Membiasakan Hidup Bersih": [
+                        { q: "Kebersihan adalah pangkal ....", options: ["Kesehatan", "Kekayaan", "Kepintaran"], a: 0 },
+                        { q: "\"Kebersihan itu sebagian dari ....\"", options: ["Iman", "Islam", "Ihsan"], a: 0 },
+                        { q: "Mandi sebaiknya dilakukan sehari ... kali.", options: ["1", "2", "3"], a: 1 },
+                        { q: "Menggosok gigi dilakukan agar gigi ....", options: ["Sakit", "Kuning", "Bersih dan sehat"], a: 2 },
+                        { q: "Kuku yang panjang harus segera ....", options: ["Diwarnai", "Dipotong", "Dibiarkan"], a: 1 },
+                        { q: "Sebelum makan kita harus mencuci ....", options: ["Kaki", "Rambut", "Tangan"], a: 2 },
+                        { q: "Mencuci tangan sebaiknya menggunakan air mengalir dan ....", options: ["Sampo", "Sabun", "Tanah"], a: 1 },
+                        { q: "Pakaian yang kotor harus segera ....", options: ["Dicuci", "Dipakai lagi", "Disetrika"], a: 0 },
+                        { q: "Bersuci dari hadas dan najis disebut ....", options: ["Taharah", "Salat", "Zakat"], a: 0 },
+                        { q: "Contoh najis adalah ....", options: ["Air teh", "Air kencing / kotoran", "Tanah"], a: 1 },
+                        { q: "Membersihkan najis harus menggunakan air yang ....", options: ["Suci dan menyucikan", "Keruh", "Bekas"], a: 0 },
+                        { q: "Sebelum salat kita wajib melakukan ....", options: ["Makan", "Wudu", "Tidur"], a: 1 },
+                        { q: "Berwudu bertujuan untuk menghilangkan ....", options: ["Dosa", "Hadas kecil", "Hadas besar"], a: 1 },
+                        { q: "Rukun wudu harus dilakukan secara \"Tertib\", artinya ....", options: ["Cepat", "Berurutan", "Acak"], a: 1 },
+                        { q: "Gerakan wudu yang pertama adalah membasuh ....", options: ["Kaki", "Muka", "Tangan (telapak tangan)"], a: 2 },
+                        { q: "Setelah membasuh muka, gerakan wudu selanjutnya adalah membasuh ....", options: ["Kaki", "Tangan sampai siku", "Kepala"], a: 1 },
+                        { q: "Jika tidak ada air, kita boleh bersuci dengan cara ....", options: ["Mandi", "Tayamum", "Cuci muka"], a: 1 },
+                        { q: "Tayamum menggunakan ... yang suci.", options: ["Air", "Debu/Tanah", "Batu"], a: 1 },
+                        { q: "Buang sampah harus di ....", options: ["Sungai", "Jalan", "Tempat sampah"], a: 2 },
+                        { q: "Lingkungan yang bersih menjauhkan kita dari ....", options: ["Penyakit", "Teman", "Rezeki"], a: 0 }
+                    ],
+                    "Bab 10: Nabi Adam a.s. Manusia Pertama": [
+                        { q: "Manusia pertama yang diciptakan Allah adalah Nabi ....", options: ["Muhammad saw.", "Adam a.s.", "Musa a.s."], a: 1 },
+                        { q: "Nabi Adam a.s. diciptakan dari ....", options: ["Cahaya", "Api", "Tanah"], a: 2 },
+                        { q: "Malaikat diciptakan dari ....", options: ["Cahaya", "Tanah", "Api"], a: 0 },
+                        { q: "Iblis diciptakan dari ....", options: ["Cahaya", "Api", "Tanah"], a: 1 },
+                        { q: "Allah memerintahkan Malaikat dan Iblis untuk ... kepada Nabi Adam a.s.", options: ["Bersujud / Hormat", "Memukul", "Mengejek"], a: 0 },
+                        { q: "Makhluk yang menolak bersujud kepada Nabi Adam adalah ....", options: ["Malaikat", "Iblis", "Hewan"], a: 1 },
+                        { q: "Iblis menolak sujud karena sifatnya yang ....", options: ["Baik", "Sombong", "Jujur"], a: 1 },
+                        { q: "Istri Nabi Adam a.s. bernama ....", options: ["Hawa", "Hajar", "Sarah"], a: 0 },
+                        { q: "Hawa diciptakan dari ... Nabi Adam a.s.", options: ["Tulang rusuk", "Kaki", "Kepala"], a: 0 },
+                        { q: "Nabi Adam dan Hawa awalnya tinggal di ....", options: ["Bumi", "Surga", "Langit"], a: 1 },
+                        { q: "Di surga, Allah melarang Nabi Adam memakan buah ....", options: ["Anggur", "Khuldi", "Apel"], a: 1 },
+                        { q: "Siapa yang menggoda Nabi Adam dan Hawa untuk memakan buah terlarang?", options: ["Malaikat", "Iblis", "Jin"], a: 1 },
+                        { q: "Setelah memakan buah khuldi, Nabi Adam dan Hawa diturunkan ke ....", options: ["Surga", "Bumi", "Bulan"], a: 1 },
+                        { q: "Nabi Adam dan Hawa segera ... kepada Allah.", options: ["Marah", "Bertaubat / Minta ampun", "Lari"], a: 1 },
+                        { q: "Nabi Adam dan Hawa berpisah di bumi selama ... tahun.", options: ["10", "40", "100"], a: 1 },
+                        { q: "Tempat bertemunya kembali Nabi Adam dan Hawa adalah di ....", options: ["Jabal Rahmah", "Jabal Uhud", "Gua Hira"], a: 0 },
+                        { q: "Doa Nabi Adam berisi permohonan ....", options: ["Harta", "Ampunan", "Umur panjang"], a: 1 },
+                        { q: "Keteladanan Nabi Adam adalah jika bersalah segera ....", options: ["Menuduh orang lain", "Meminta maaf / Bertaubat", "Sembunyi"], a: 1 },
+                        { q: "Kita adalah keturunan Nabi ....", options: ["Adam a.s.", "Musa a.s.", "Isa a.s."], a: 0 },
+                        { q: "Iblis adalah musuh yang ....", options: ["Nyata", "Baik", "Setia"], a: 0 }
+                    ]
                  }
             },
             "Kelas 2": {
                 "Pendidikan Agama Islam": {
-                     "Bab 1: Nabi Muhammad Teladanku": SOAL_FASE_A,
-                     "Bab 2: Asyik Bisa Membaca Al-Qur'an": SOAL_FASE_A,
-                     "Bab 3: Allah Maha Pencipta": SOAL_FASE_A,
-                     "Bab 4: Perilaku Terpuji": SOAL_FASE_A,
-                     "Bab 5: Hidup Bersih dan Sehat": SOAL_FASE_A,
-                     "Bab 6: Wudu": SOAL_FASE_A,
-                     "Bab 7: Berani": SOAL_FASE_A,
-                     "Bab 8: Senang Bisa Membaca Al-Qur'an": SOAL_FASE_A,
-                     "Bab 9: Allah Maha Suci": SOAL_FASE_A,
-                     "Bab 10: Kasih Sayang": SOAL_FASE_A
+                    "Bab 1: Ayo Belajar Al-Qur'an (Surah an-Nās)": [
+                        { q: "Surah an-Nās adalah surah terakhir dalam Al-Qur'an yang berarti ....", options: ["Pembukaan", "Manusia", "Waktu Subuh"], a: 1 },
+                        { q: "Surah an-Nās terdiri dari ... ayat.", options: ["4", "5", "6"], a: 2 },
+                        { q: "\"Qul a'ūżu birabbin ...\" Lanjutan ayat tersebut adalah ....", options: ["Nās", "Falaq", "Ikhlas"], a: 0 },
+                        { q: "Kita diperintahkan memohon perlindungan hanya kepada ....", options: ["Malaikat", "Allah Swt.", "Jin"], a: 1 },
+                        { q: "Kejahatan yang disebutkan dalam surah an-Nās berasal dari godaan ....", options: ["Manusia saja", "Jin dan Manusia", "Hewan buas"], a: 1 },
+                        { q: "\"Maliki ...\" Lanjutan ayat kedua adalah ....", options: ["An-nās", "Al-falaq", "Al-lah"], a: 0 },
+                        { q: "Surah an-Nās diturunkan di kota ....", options: ["Makkah", "Madinah", "Mesir"], a: 1 },
+                        { q: "Arti dari \"Ilāhin-nās\" adalah ....", options: ["Raja manusia", "Sembahan manusia", "Pencipta manusia"], a: 1 },
+                        { q: "Setan menggoda manusia dengan cara membisikkan kejahatan ke dalam ....", options: ["Telinga", "Dada/Hati", "Mata"], a: 1 },
+                        { q: "Huruf hijaiah \"Ba\" jika disambung di awal kalimat bentuknya ....", options: ["Tetap utuh", "Berubah dan titiknya hilang", "Berubah dan titiknya tetap di bawah"], a: 2 },
+                        { q: "Huruf hijaiah yang tidak bisa disambung dengan huruf setelahnya adalah ....", options: ["Ba (ب)", "Jim (ج)", "Dal (د)"], a: 2 },
+                        { q: "Makharijul huruf artinya ....", options: ["Tempat keluarnya huruf", "Cara menulis huruf", "Harakat huruf"], a: 0 },
+                        { q: "Huruf 'Ain (ع) keluar dari ....", options: ["Bibir", "Tenggorokan", "Hidung"], a: 1 },
+                        { q: "Pesan pokok Surah an-Nās adalah agar kita selalu ....", options: ["Sombong", "Berlindung kepada Allah", "Takut kepada hantu"], a: 1 },
+                        { q: "\"Min syarril waswāsil ...\" Lanjutan ayatnya adalah ....", options: ["Khannās", "Nās", "Falaq"], a: 0 },
+                        { q: "Rajin membaca Al-Qur'an akan mendapatkan ....", options: ["Uang", "Pahala", "Mainan"], a: 1 },
+                        { q: "Huruf Mim (م) keluar dari ....", options: ["Dua bibir", "Lidah", "Tenggorokan"], a: 0 },
+                        { q: "Sebelum membaca Al-Qur'an sebaiknya kita membaca ....", options: ["Hamdalah", "Taawuz dan Basmalah", "Salam"], a: 1 },
+                        { q: "Huruf \"Ro\" (ر) termasuk huruf yang ....", options: ["Bisa disambung di depan", "Tidak bisa disambung dengan huruf setelahnya", "Bisa disambung dengan huruf apa saja"], a: 1 },
+                        { q: "Membaca Al-Qur'an dengan tartil artinya ....", options: ["Cepat-cepat", "Perlahan dan benar tajwidnya", "Sambil bernyanyi"], a: 1 }
+                    ],
+                    "Bab 2: Mari Mengenal Allah Swt.": [
+                        { q: "Al-Hafiz artinya Allah Maha ....", options: ["Mengetahui", "Memelihara", "Melihat"], a: 1 },
+                        { q: "Allah memelihara alam semesta agar tidak ....", options: ["Indah", "Rusak", "Tumbuh"], a: 1 },
+                        { q: "Al-Wali artinya Allah Maha ....", options: ["Melindungi", "Pengasih", "Penyayang"], a: 0 },
+                        { q: "Orang yang beriman hanya memohon perlindungan kepada ....", options: ["Patung", "Pohon besar", "Allah Swt."], a: 2 },
+                        { q: "Al-'Alim artinya Allah Maha ....", options: ["Mendengar", "Melihat", "Mengetahui"], a: 2 },
+                        { q: "Pengetahuan Allah Swt. itu ....", options: ["Terbatas", "Sedikit", "Tidak terbatas/Luas"], a: 2 },
+                        { q: "Cara meneladani Al-'Alim adalah dengan rajin ....", options: ["Belajar", "Tidur", "Makan"], a: 0 },
+                        { q: "Al-Khabir artinya Allah Maha ....", options: ["Teliti/Waspada", "Besar", "Kuat"], a: 0 },
+                        { q: "Allah mengetahui hal yang tampak maupun yang ....", options: ["Terlihat", "Tersembunyi", "Jelas"], a: 1 },
+                        { q: "Bukti Allah Al-Hafiz adalah Allah memelihara ....", options: ["Langit dan Bumi", "Rumah kita", "Mainan kita"], a: 0 },
+                        { q: "Jika kita rajin belajar, kita akan menjadi ....", options: ["Bodoh", "Pandai", "Malas"], a: 1 },
+                        { q: "Allah melindungi orang yang ....", options: ["Jahat", "Beriman", "Sombong"], a: 1 },
+                        { q: "Jumlah Asmaulhusna ada ....", options: ["10", "99", "25"], a: 1 },
+                        { q: "Asmaulhusna artinya nama-nama Allah yang ....", options: ["Baik/Indah", "Buruk", "Biasa"], a: 0 },
+                        { q: "Meminta perlindungan kepada selain Allah disebut ....", options: ["Syirik", "Ibadah", "Sedekah"], a: 0 },
+                        { q: "Kita harus bersyukur karena Allah telah ... kita.", options: ["Membiarkan", "Memelihara dan Melindungi", "Menghukum"], a: 1 },
+                        { q: "Sikap teliti saat mengerjakan ulangan adalah meneladani sifat ....", options: ["Al-Hafiz", "Al-Khabir", "Al-Wali"], a: 1 },
+                        { q: "Allah mengetahui apa yang ada di dalam ... manusia.", options: ["Tas", "Hati", "Saku"], a: 1 },
+                        { q: "Allah Maha Pelindung disebut ....", options: ["Al-Wali", "Al-Hafiz", "Al-Malik"], a: 0 },
+                        { q: "Menjaga kebersihan lingkungan termasuk meneladani sifat ....", options: ["Al-Hafiz (Memelihara)", "Al-'Alim", "Al-Khabir"], a: 0 }
+                    ],
+                    "Bab 3: Ayo Berperilaku Terpuji": [
+                        { q: "Islam adalah agama rahmatan lil 'alamin, artinya kasih sayang untuk ....", options: ["Manusia saja", "Seluruh alam", "Hewan saja"], a: 1 },
+                        { q: "Sesama muslim kita adalah ....", options: ["Musuh", "Saudara", "Orang asing"], a: 1 },
+                        { q: "Contoh sikap sayang kepada sesama adalah ....", options: ["Mengejek teman", "Menjenguk teman sakit", "Bertengkar"], a: 1 },
+                        { q: "Empati artinya ....", options: ["Masa bodoh", "Ikut merasakan perasaan orang lain", "Ingin menang sendiri"], a: 1 },
+                        { q: "Jika teman sedang sedih, sikap kita adalah ....", options: ["Menertawakan", "Menghibur", "Membiarkan"], a: 1 },
+                        { q: "Bertutur kata yang lembut berarti berbicara dengan ....", options: ["Kasar", "Teriak", "Sopan dan santun"], a: 2 },
+                        { q: "Berkata lembut kepada orang tua mendatangkan ....", options: ["Pahala", "Dosa", "Masalah"], a: 0 },
+                        { q: "Jujur artinya ....", options: ["Suka bohong", "Lurus hati / berkata apa adanya", "Curang"], a: 1 },
+                        { q: "Lawan kata jujur adalah ....", options: ["Benar", "Bohong/Dusta", "Baik"], a: 1 },
+                        { q: "Anak yang jujur akan ... teman.", options: ["Dijauhi", "Dibenci", "Disukai/Dipercaya"], a: 2 },
+                        { q: "Menemukan uang di jalan sebaiknya ....", options: ["Diambil jajan", "Diserahkan ke guru/orang tua", "Dibuang"], a: 1 },
+                        { q: "Mengerjakan ulangan tidak boleh ....", options: ["Berdoa", "Menyontek", "Berpikir"], a: 1 },
+                        { q: "Berbicara kasar adalah perilaku ....", options: ["Terpuji", "Tercela", "Biasa"], a: 1 },
+                        { q: "Nabi Muhammad saw. selalu berkata ....", options: ["Bohong", "Kasar", "Jujur dan Benar"], a: 2 },
+                        { q: "Jika berbuat salah, kita harus segera ....", options: ["Lari", "Minta maaf", "Sembunyi"], a: 1 },
+                        { q: "Kepada guru di sekolah kita harus ....", options: ["Melawan", "Hormat dan patuh", "Acuh"], a: 1 },
+                        { q: "Sikap empati membuat persaudaraan menjadi ....", options: ["Renggang", "Erat/Kuat", "Putus"], a: 1 },
+                        { q: "\"Berkata yang baik adalah sedekah.\" Ini adalah sabda ....", options: ["Guru", "Presiden", "Nabi Muhammad saw."], a: 2 },
+                        { q: "Membantu orang tua di rumah adalah tanda anak yang ....", options: ["Berbakti", "Nakal", "Malas"], a: 0 },
+                        { q: "Perilaku terpuji akan dicintai oleh ....", options: ["Setan", "Allah Swt.", "Musuh"], a: 1 }
+                    ],
+                    "Bab 4: Alhamdulillah, Aku Bisa Salat": [
+                        { q: "Panggilan tanda masuk waktu salat disebut ....", options: ["Ikamah", "Azan", "Takbir"], a: 1 },
+                        { q: "Orang yang mengumandangkan azan disebut ....", options: ["Imam", "Makmum", "Muazin"], a: 2 },
+                        { q: "Salat fardu sehari semalam ada ... waktu.", options: ["3", "4", "5"], a: 2 },
+                        { q: "\"Hayya 'alas-salāh\" artinya mari kita ....", options: ["Salat", "Menang", "Tidur"], a: 0 },
+                        { q: "Seruan tanda salat akan segera dimulai disebut ....", options: ["Azan", "Ikamah", "Zikir"], a: 1 },
+                        { q: "Salat Subuh terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 0 },
+                        { q: "Salat Magrib terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 1 },
+                        { q: "Salat Isya terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 2 },
+                        { q: "Gerakan salat dimulai dengan ....", options: ["Salam", "Sujud", "Takbiratulihram"], a: 2 },
+                        { q: "Gerakan mengakhiri salat adalah ....", options: ["Rukuk", "Salam", "Iktidal"], a: 1 },
+                        { q: "\"Allahu Akbar\" adalah bacaan ....", options: ["Takbir", "Tahmid", "Tasbih"], a: 0 },
+                        { q: "Surat wajib yang dibaca setiap rakaat salat adalah ....", options: ["Al-Ikhlas", "Al-Fatihah", "An-Nas"], a: 1 },
+                        { q: "Gerakan membungkukkan badan dengan tangan di lutut disebut ....", options: ["Sujud", "Iktidal", "Rukuk"], a: 2 },
+                        { q: "Syarat sah salat salah satunya adalah suci dari ....", options: ["Dosa", "Hadas dan Najis", "Utang"], a: 1 },
+                        { q: "Arah kita menghadap saat salat adalah ....", options: ["Barat", "Timur", "Kiblat (Ka'bah)"], a: 2 },
+                        { q: "\"Subhāna rabbiyal a'lā\" adalah bacaan ketika ....", options: ["Rukuk", "Sujud", "Iktidal"], a: 1 },
+                        { q: "Salat berjamaah pahalanya ... derajat daripada salat sendiri.", options: ["1", "10", "27"], a: 2 },
+                        { q: "Gerakan bangkit dari rukuk disebut ....", options: ["Iktidal", "Sujud", "Duduk"], a: 0 },
+                        { q: "Dalam azan Subuh, ada tambahan kalimat \"As-salātu khairum minan ...\"", options: ["Naum (Tidur)", "'Amal (Kerja)", "La'ib (Main)"], a: 0 },
+                        { q: "Jika mendengar azan, kita harus segera ....", options: ["Tidur", "Pergi ke masjid / Salat", "Makan"], a: 1 }
+                    ],
+                    "Bab 5: Asyiknya Belajar Kisah Nabi Nuh a.s.": [
+                        { q: "Nabi Nuh a.s. adalah rasul utusan ....", options: ["Malaikat", "Raja", "Allah Swt."], a: 2 },
+                        { q: "Nabi Nuh a.s. adalah cicit dari Nabi ....", options: ["Adam a.s.", "Idris a.s.", "Hud a.s."], a: 1 },
+                        { q: "Kaum Nabi Nuh a.s. banyak yang menyembah ....", options: ["Allah", "Berhala (Patung)", "Api"], a: 1 },
+                        { q: "Nabi Nuh a.s. berdakwah selama ... tahun.", options: ["100", "500", "950"], a: 2 },
+                        { q: "Jumlah pengikut Nabi Nuh a.s. hanya sekitar ... orang.", options: ["80", "1000", "10"], a: 0 },
+                        { q: "Allah memerintahkan Nabi Nuh a.s. untuk membuat ....", options: ["Rumah besar", "Kapal besar (Bahtera)", "Menara tinggi"], a: 1 },
+                        { q: "Putra Nabi Nuh a.s. yang durhaka bernama ....", options: ["Kan'an", "Habil", "Qabil"], a: 0 },
+                        { q: "Kaum Nabi Nuh a.s. dihukum Allah dengan azab ....", options: ["Gempa bumi", "Banjir besar", "Hujan batu"], a: 1 },
+                        { q: "Hewan-hewan dinaikkan ke kapal secara ....", options: ["Sendiri-sendiri", "Berpasangan (Jantan & Betina)", "Bergerombol"], a: 1 },
+                        { q: "Sikap Nabi Nuh a.s. ketika diejek kaumnya adalah ....", options: ["Marah", "Sabar", "Membalas"], a: 1 },
+                        { q: "Kan'an tidak mau naik kapal, akhirnya ia ....", options: ["Selamat", "Tenggelam", "Terbang"], a: 1 },
+                        { q: "Nabi Nuh a.s. bekerja keras membuat kapal di atas ....", options: ["Laut", "Bukit/Gunung", "Sungai"], a: 1 },
+                        { q: "Kita meneladani Nabi Nuh a.s. dalam hal ....", options: ["Kekayaan", "Kesabaran dan Kerja Keras", "Ketampanan"], a: 1 },
+                        { q: "Orang yang selamat dari banjir adalah orang yang ....", options: ["Beriman", "Kaya", "Kuat"], a: 0 },
+                        { q: "Nabi Nuh a.s. mengajak kaumnya untuk menyembah ....", options: ["Berhala", "Matahari", "Allah Swt."], a: 2 },
+                        { q: "Pembuatan kapal Nabi Nuh a.s. dibantu oleh ....", options: ["Raja", "Pengikutnya yang setia", "Malaikat saja"], a: 1 },
+                        { q: "Nabi Nuh a.s. adalah nabi urutan ke-....", options: ["2", "3", "4"], a: 1 },
+                        { q: "\"Man jadda wajada\" artinya barang siapa bersungguh-sungguh pasti ....", options: ["Gagal", "Berhasil", "Rugi"], a: 1 },
+                        { q: "Ayah Nabi Nuh a.s. bernama ....", options: ["Lamik", "Azar", "Tarih"], a: 0 },
+                        { q: "Kapal Nabi Nuh terbuat dari ....", options: ["Besi", "Kayu", "Batu"], a: 1 }
+                    ],
+                    "Bab 6: Senang Bisa Membaca Al-Qur'an (Al-Falaq & Al-Kausar)": [
+                        { q: "Al-Falaq artinya ....", options: ["Manusia", "Waktu Subuh", "Gajah"], a: 1 },
+                        { q: "Surah Al-Falaq terdiri dari ... ayat.", options: ["3", "4", "5"], a: 2 },
+                        { q: "\"Min syarri mā ...\" Lanjutan ayat tersebut adalah ....", options: ["Khalaq", "Falaq", "Waqab"], a: 0 },
+                        { q: "Surah Al-Kausar artinya ....", options: ["Nikmat yang banyak", "Pertolongan", "Pembukaan"], a: 0 },
+                        { q: "Surah Al-Kausar adalah surah terpendek yang terdiri dari ... ayat.", options: ["3", "4", "5"], a: 0 },
+                        { q: "\"Inna a'tainākal ...\" Lanjutan ayat tersebut adalah ....", options: ["Wanhar", "Kausar", "Abtar"], a: 1 },
+                        { q: "Dalam Surah Al-Kausar, kita diperintahkan untuk salat dan ....", options: ["Puasa", "Berkurban", "Zakat"], a: 1 },
+                        { q: "Kejahatan malam apabila telah gelap gulita disebutkan dalam surah ....", options: ["Al-Falaq", "Al-Kausar", "Al-Ikhlas"], a: 0 },
+                        { q: "Orang yang membenci Nabi Muhammad saw. akan terputus dari ....", options: ["Keluarga", "Rahmat Allah", "Harta"], a: 1 },
+                        { q: "Surah Al-Falaq dan An-Nas disebut ....", options: ["Al-Mu'awwizatain", "Al-Fatihah", "Al-Baqarah"], a: 0 },
+                        { q: "Membaca huruf dengan mendengung (Gunnah) ditandai dengan tasydid pada huruf ....", options: ["Mim dan Nun", "Ba dan Ta", "Lam dan Ra"], a: 0 },
+                        { q: "Mad Tabi'i dibaca panjang ... harakat.", options: ["1", "2 (1 alif)", "4"], a: 1 },
+                        { q: "Surah Al-Kausar diturunkan di ....", options: ["Madinah", "Makkah", "Yaman"], a: 1 },
+                        { q: "Kita berlindung dari kejahatan tukang sihir yang meniup pada ....", options: ["Lilin", "Buhul-buhul (tali)", "Air"], a: 1 },
+                        { q: "Kita berlindung dari kejahatan orang yang dengki (hasad) apabila ia ....", options: ["Marah", "Dengki", "Tidur"], a: 1 },
+                        { q: "\"Fasalli lirabbika ...\" Lanjutan ayatnya adalah ....", options: ["Wanhar", "Kausar", "Abtar"], a: 0 },
+                        { q: "Cara bersyukur atas nikmat yang banyak adalah dengan ....", options: ["Pamer", "Salat dan Kurban", "Boros"], a: 1 },
+                        { q: "Surah Al-Falaq mengajarkan kita untuk selalu memohon perlindungan kepada ....", options: ["Polisi", "Allah Swt.", "Jimat"], a: 1 },
+                        { q: "Huruf \"Wau\" sukun setelah dammah adalah tanda bacaan ....", options: ["Gunnah", "Qalqalah", "Mad Tabi'i"], a: 2 },
+                        { q: "\"Gāsiqin iżā waqab\" artinya ....", options: ["Malam apabila gelap gulita", "Tukang sihir", "Orang dengki"], a: 0 }
+                    ],
+                    "Bab 7: Mari Mengenal Malaikat-Malaikat Allah": [
+                        { q: "Malaikat diciptakan Allah dari ....", options: ["Api", "Cahaya (Nur)", "Tanah"], a: 1 },
+                        { q: "Jumlah malaikat yang wajib diketahui ada ....", options: ["10", "25", "99"], a: 0 },
+                        { q: "Malaikat adalah makhluk yang selalu ... kepada Allah.", options: ["Membangkang", "Taat/Patuh", "Ragu"], a: 1 },
+                        { q: "Malaikat pembawa wahyu adalah ....", options: ["Jibril", "Mikail", "Israfil"], a: 0 },
+                        { q: "Malaikat pembagi rezeki adalah ....", options: ["Jibril", "Mikail", "Izrail"], a: 1 },
+                        { q: "Malaikat peniup sangkakala (terompet) kiamat adalah ....", options: ["Israfil", "Izrail", "Munkar"], a: 0 },
+                        { q: "Malaikat pencabut nyawa adalah ....", options: ["Jibril", "Izrail (Maut)", "Malik"], a: 1 },
+                        { q: "Malaikat penjaga pintu surga adalah ....", options: ["Ridwan", "Malik", "Atid"], a: 0 },
+                        { q: "Malaikat penjaga pintu neraka adalah ....", options: ["Ridwan", "Malik", "Rakib"], a: 1 },
+                        { q: "Malaikat pencatat amal baik adalah ....", options: ["Rakib", "Atid", "Nakir"], a: 0 },
+                        { q: "Malaikat pencatat amal buruk adalah ....", options: ["Rakib", "Atid", "Munkar"], a: 1 },
+                        { q: "Dua malaikat yang bertanya di alam kubur adalah ....", options: ["Rakib dan Atid", "Munkar dan Nakir", "Jibril dan Mikail"], a: 1 },
+                        { q: "Malaikat tidak makan dan tidak ....", options: ["Ibadah", "Minum", "Taat"], a: 1 },
+                        { q: "Iman kepada malaikat adalah rukun iman ke-....", options: ["1", "2", "3"], a: 1 },
+                        { q: "Sifat malaikat adalah \"Gaib\", artinya ....", options: ["Tidak terlihat mata", "Sangat besar", "Bisa dilihat"], a: 0 },
+                        { q: "Jika kita berbohong, malaikat yang mencatat adalah ....", options: ["Rakib", "Atid", "Jibril"], a: 1 },
+                        { q: "Jika kita bersedekah, malaikat yang mencatat adalah ....", options: ["Rakib", "Atid", "Malik"], a: 0 },
+                        { q: "Malaikat Jibril juga disebut dengan nama ....", options: ["Ruhul Kudus", "Zabaniyah", "Malakul Maut"], a: 0 },
+                        { q: "Malaikat Malik disebut juga ....", options: ["Zabaniyah", "Amin", "Ruhul Amin"], a: 0 },
+                        { q: "Kita meneladani malaikat dengan cara ....", options: ["Sombong", "Taat beribadah", "Malas"], a: 1 }
+                    ],
+                    "Bab 8: Aku Senang Bisa Berakhlak Terpuji": [
+                        { q: "Kebersihan adalah pangkal ....", options: ["Kaya", "Kesehatan", "Pandai"], a: 1 },
+                        { q: "\"Kebersihan sebagian dari ...\"", options: ["Iman", "Islam", "Ihsan"], a: 0 },
+                        { q: "Mandi sebaiknya dilakukan ... kali sehari.", options: ["1", "2", "3"], a: 1 },
+                        { q: "Menggosok gigi dilakukan agar gigi ....", options: ["Putih", "Sehat dan bersih", "Sakit"], a: 1 },
+                        { q: "Memotong kuku sebaiknya dilakukan setiap hari ....", options: ["Jumat", "Sabtu", "Minggu"], a: 0 },
+                        { q: "Hidup rapi artinya segala sesuatu tertata dengan ....", options: ["Berantakan", "Baik dan apik", "Sembarangan"], a: 1 },
+                        { q: "Setelah bangun tidur sebaiknya kita ....", options: ["Langsung main", "Merapikan tempat tidur", "Makan"], a: 1 },
+                        { q: "Pakaian yang sudah dicuci harus ... agar rapi.", options: ["Dijemur", "Disetrika", "Dilipat"], a: 1 },
+                        { q: "Hidup teratur artinya melakukan kegiatan secara ....", options: ["Acak", "Berturut-turut dan disiplin", "Kadang-kadang"], a: 1 },
+                        { q: "Membuang sampah harus di ....", options: ["Sungai", "Jalan", "Tempat sampah"], a: 2 },
+                        { q: "Rambut yang panjang harus ... agar rapi.", options: ["Dibiarkan", "Disisir dan dipangkas", "Diwarnai"], a: 1 },
+                        { q: "Manfaat hidup bersih adalah terhindar dari ....", options: ["Penyakit", "Teman", "Guru"], a: 0 },
+                        { q: "Datang ke sekolah harus ....", options: ["Terlambat", "Tepat waktu", "Bolos"], a: 1 },
+                        { q: "Belajar dan mengaji sebaiknya dilakukan secara ....", options: ["Teratur", "Terpaksa", "Malas-malasan"], a: 0 },
+                        { q: "Lingkungan yang kotor menjadi sarang ....", options: ["Nyamuk dan Penyakit", "Burung", "Ikan"], a: 0 },
+                        { q: "Setelah bermain, mainan harus ....", options: ["Dibiarkan", "Dirapikan kembali", "Dibuang"], a: 1 },
+                        { q: "Makan yang teratur membuat badan ....", options: ["Sakit", "Sehat", "Lemas"], a: 1 },
+                        { q: "Kita mencuci rambut menggunakan ....", options: ["Sabun", "Sampo", "Pasta gigi"], a: 1 },
+                        { q: "Membersihkan kelas dilakukan dengan cara ....", options: ["Piket kelas", "Melihat saja", "Mengotori"], a: 0 },
+                        { q: "Allah menyukai orang yang ....", options: ["Kotor", "Bersih dan menyucikan diri", "Jorok"], a: 1 }
+                    ],
+                    "Bab 9: Ayo Zikir dan Doa Setelah Salat": [
+                        { q: "Zikir artinya ....", options: ["Mengingat Allah", "Meminta", "Tidur"], a: 0 },
+                        { q: "Doa artinya ....", options: ["Pujian", "Permohonan/Meminta", "Lari"], a: 1 },
+                        { q: "Zikir dan doa sebaiknya dilakukan setelah ....", options: ["Makan", "Salat", "Tidur"], a: 1 },
+                        { q: "\"Astaghfirullahal 'azim\" adalah bacaan ....", options: ["Tasbih", "Istigfar", "Tahmid"], a: 1 },
+                        { q: "\"Subhanallah\" adalah bacaan ....", options: ["Tasbih", "Takbir", "Tahlil"], a: 0 },
+                        { q: "\"Alhamdulillah\" adalah bacaan ....", options: ["Tahmid", "Tahlil", "Istigfar"], a: 0 },
+                        { q: "\"Allahu Akbar\" adalah bacaan ....", options: ["Takbir", "Tasbih", "Tahmid"], a: 0 },
+                        { q: "\"La ilaha illallah\" adalah bacaan ....", options: ["Tahlil", "Takbir", "Tahmid"], a: 0 },
+                        { q: "Membaca Tasbih, Tahmid, dan Takbir setelah salat dibaca sebanyak ... kali.", options: ["10", "33", "99"], a: 1 },
+                        { q: "Berdoa dimulai dengan memuji Allah dan membaca ....", options: ["Koran", "Selawat Nabi", "Cerita"], a: 1 },
+                        { q: "Sikap berdoa tangan harus ....", options: ["Diangkat", "Dilipat", "Di bawah"], a: 0 },
+                        { q: "Kita berdoa memohon kebaikan di ....", options: ["Dunia saja", "Akhirat saja", "Dunia dan Akhirat"], a: 2 },
+                        { q: "Doa untuk kedua orang tua diawali dengan \"Rabbighfirli ...\"", options: ["Wa liwālidayya", "Warhamhuma", "Wal muslimin"], a: 0 },
+                        { q: "Arti \"Subhanallah\" adalah ....", options: ["Maha Besar Allah", "Maha Suci Allah", "Segala Puji bagi Allah"], a: 1 },
+                        { q: "Arti \"Alhamdulillah\" adalah ....", options: ["Segala Puji bagi Allah", "Allah Maha Besar", "Tiada Tuhan selain Allah"], a: 0 },
+                        { q: "Berzikir membuat hati menjadi ....", options: ["Gelisah", "Tenang/Tenteram", "Takut"], a: 1 },
+                        { q: "Kita hanya boleh berdoa dan meminta kepada ....", options: ["Malaikat", "Allah Swt.", "Kuburan"], a: 1 },
+                        { q: "\"Rabbana atina fid dunya hasanah\" adalah doa ....", options: ["Sapu jagat (Selamat dunia akhirat)", "Makan", "Tidur"], a: 0 },
+                        { q: "Allah akan ... doa hamba-Nya yang sungguh-sungguh.", options: ["Menolak", "Mengabulkan", "Membiarkan"], a: 1 },
+                        { q: "Zikir menjauhkan kita dari sifat ....", options: ["Sabar", "Sombong", "Jujur"], a: 1 }
+                    ],
+                    "Bab 10: Asyiknya Belajar Kisah Ayah Para Nabi": [
+                        { q: "Nabi Ibrahim a.s. disebut sebagai ....", options: ["Bapak para Nabi (Abul Anbiya)", "Bapak Manusia", "Raja"], a: 0 },
+                        { q: "Ayah Nabi Ibrahim a.s. bernama ....", options: ["Azar", "Namrud", "Tarih"], a: 0 },
+                        { q: "Raja yang kejam pada masa Nabi Ibrahim a.s. adalah ....", options: ["Fir'aun", "Namrud", "Abrahah"], a: 1 },
+                        { q: "Ayah Nabi Ibrahim a.s. bekerja sebagai pembuat ....", options: ["Roti", "Patung/Berhala", "Baju"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. dilahirkan di ....", options: ["Makkah", "Babilonia", "Mesir"], a: 1 },
+                        { q: "Sejak kecil Nabi Ibrahim a.s. mencari ....", options: ["Mainan", "Tuhannya", "Harta"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. menghancurkan berhala menggunakan ....", options: ["Kapak", "Pedang", "Batu"], a: 0 },
+                        { q: "Hukuman Raja Namrud kepada Nabi Ibrahim a.s. adalah ....", options: ["Dipenjara", "Dibakar hidup-hidup", "Diusir"], a: 1 },
+                        { q: "Saat dibakar, api menjadi ... bagi Nabi Ibrahim a.s.", options: ["Panas", "Dingin", "Merah"], a: 1 },
+                        { q: "Raja Namrud dan tentaranya binasa diserang oleh ....", options: ["Burung Ababil", "Nyamuk", "Semut"], a: 1 },
+                        { q: "Putra Nabi Ibrahim a.s. bernama ....", options: ["Ismail dan Ishaq", "Musa dan Harun", "Hasan dan Husain"], a: 0 },
+                        { q: "Allah memerintahkan Nabi Ibrahim a.s. untuk ... putranya Ismail.", options: ["Mengusir", "Menyembelih", "Memukul"], a: 1 },
+                        { q: "Perintah menyembelih Ismail datang melalui ....", options: ["Surat", "Mimpi", "Teman"], a: 1 },
+                        { q: "Ismail diganti oleh Allah dengan seekor ....", options: ["Unta", "Domba (Kibasy)", "Sapi"], a: 1 },
+                        { q: "Peristiwa penyembelihan ini diperingati sebagai Hari Raya ....", options: ["Idul Fitri", "Idul Adha (Kurban)", "Jumat"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. dan Ismail membangun ....", options: ["Istana", "Ka'bah", "Masjid Nabawi"], a: 1 },
+                        { q: "Sikap Nabi Ibrahim a.s. yang patut diteladani adalah ....", options: ["Sombong", "Taat dan Rela Berkorban", "Penakut"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. adalah nabi urutan ke-....", options: ["5", "6", "7"], a: 1 },
+                        { q: "Ibadah haji meneladani kisah keluarga Nabi ....", options: ["Nuh a.s.", "Ibrahim a.s.", "Musa a.s."], a: 1 },
+                        { q: "Air zam-zam muncul dari hentakan kaki ....", options: ["Nabi Ibrahim", "Nabi Ismail", "Siti Hajar"], a: 1 }
+                    ]
                 }
             },
             "Kelas 3": {
@@ -364,6 +785,41 @@
                      "Bab 9: Meyakini Allah Maha Mengetahui": SOAL_FASE_A,
                      "Bab 10: Bersyukur kepada Allah": SOAL_FASE_A
                  }
+            },
+            "Kelas 4": {
+                "Pendidikan Agama Islam dan Budi Pekerti": {
+                    "Bab 1: Mari Mengaji Q.S. Al-Hujurāt": [
+                        { q: "Surah Al-Hujurāt adalah surah ke-...", options: ["48", "49", "50", "51"], a: 1 },
+                        { q: "Arti 'Al-Hujurāt' adalah ....", options: ["Kamar-kamar", "Orang beriman", "Hari kiamat", "Pembukaan"], a: 0 },
+                        { q: "'Yā ayyuhan-nāsu' artinya ....", options: ["Wahai orang beriman", "Wahai manusia", "Wahai orang kafir", "Wahai nabi"], a: 1 },
+                        { q: "Allah ciptakan manusia dari ....", options: ["Laki-laki & perempuan", "Kaya miskin", "Pejabat rakyat", "Kuat lemah"], a: 0 },
+                        { q: "Tujuan berbangsa-bangsa ....", options: ["Musuhan", "Saingan", "Kenal (lita'ārafū)", "Ejek"], a: 2 },
+                        { q: "Paling mulia di sisi Allah ....", options: ["Kaya", "Cantik", "Bertakwa", "Pintar"], a: 2 },
+                        { q: "Lanjutan 'Inna akramakum ...'", options: ["Khalaqnākum", "Atqākum", "Syu'ūban", "Khabīr"], a: 1 },
+                        { q: "Akhir ayat 13 ....", options: ["'Alīmun khabīr", "Gafūrun rahīm", "Bima ta'malūna", "Sami'un"], a: 0 },
+                        { q: "Tajwid 'Khalaqnā' ....", options: ["Gunnah", "Qalqalah", "Ikhfa", "Idgham"], a: 1 },
+                        { q: "Tajwid 'Min żakarin' ....", options: ["Izhar", "Ikhfa", "Iqlab", "Idgham"], a: 1 },
+                        { q: "Huruf Qalqalah ada ....", options: ["ba jim dal ta qaf", "ba jim dal tha qaf", "ya nun mim", "alif wau"], a: 1 },
+                        { q: "Baca Quran jelas perlahan ....", options: ["Cepat", "Tartil", "Lantang", "Hati"], a: 1 },
+                        { q: "Keragaman fisik suku ....", options: ["Sunnatullah", "Musibah", "Salah", "Hukum"], a: 0 },
+                        { q: "Sikap beda suku ....", options: ["Jauhi", "Hargai", "Olok", "Paksa"], a: 1 },
+                        { q: "Kelebihan orang Arab ....", options: ["Harta", "Kulit", "Takwa", "Turunan"], a: 2 },
+                        { q: "Tulis Arab dari ....", options: ["Kiri", "Kanan", "Atas", "Bawah"], a: 1 },
+                        { q: "Huruf Gunnah ....", options: ["Fathah", "Kasrah", "Tasydid", "Sukun"], a: 2 },
+                        { q: "Pesan Q.S. Al-Hujurāt 13 ....", options: ["Salat", "Persamaan/Toleransi", "Sejarah", "Waris"], a: 1 },
+                        { q: "'Lita'ārafū' artinya ....", options: ["Musuh", "Kenal", "Beri", "Debat"], a: 1 },
+                        { q: "Waqaf 'Jīm' artinya ....", options: ["Harus berhenti", "Dilarang", "Boleh (Jaiz)", "Lanjut"], a: 2 }
+                    ],
+                    "Bab 2: Teladan Mulia Asmaulhusna": SOAL_FASE_B,
+                    "Bab 3: Indahnya Saling Menghargai": SOAL_FASE_B,
+                    "Bab 4: Menyambut Usia Balig": SOAL_FASE_B,
+                    "Bab 5: Kisah Hijrah Nabi Muhammad saw.": SOAL_FASE_B,
+                    "Bab 6: Mari Mengaji Q.S. At-Tin": SOAL_FASE_B,
+                    "Bab 7: Beriman Kepada Rasul": SOAL_FASE_B,
+                    "Bab 8: Aku Anak Saleh": SOAL_FASE_B,
+                    "Bab 9: Salat Jumat, Duha, Tahajud": SOAL_FASE_B,
+                    "Bab 10: Kisah Nabi Muhammad Membangun Madinah": SOAL_FASE_B
+                }
             },
             "Kelas 5": {
                 "Pendidikan Agama Islam dan Budi Pekerti": {

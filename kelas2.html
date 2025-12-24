@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aplikasi Balap Lari PAI - Kelas 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Fredoka', sans-serif; overflow: hidden; background-color: #f0f9ff; touch-action: manipulation; }
+        .runner { transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        .track-bg { 
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255,255,255,0.6) 50px);
+            animation: trackScroll 0.6s linear infinite;
+        }
+        @keyframes trackScroll {
+            from { background-position: 0 0; }
+            to { background-position: -50px 0; }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Scrollbar Halus */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animasi */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in { animation: bounceIn 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) both; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        /* Efek Hover Tombol */
+        .hover-scale { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; }
+        .hover-scale:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        /* Responsif */
+        @media (max-height: 600px) {
+            #setup-screen, #player-select-screen { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+            .setup-container, .landing-container { margin-top: 0; margin-bottom: 0; padding: 0.5rem; }
+            h1 { font-size: 1.25rem !important; }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col bg-gradient-to-br from-blue-50 to-indigo-100 overflow-hidden">
+
+    <!-- HALAMAN 0.5: PILIH JUMLAH PEMAIN (LANGSUNG TAMPIL) -->
+    <div id="player-select-screen" class="flex-1 flex flex-col items-center justify-center p-4 z-50 absolute inset-0 overflow-y-auto bg-blue-50/95">
+        <div class="landing-container relative bg-white p-6 sm:p-8 rounded-3xl shadow-2xl w-full max-w-2xl border-4 border-teal-400 text-center animate-bounce-in">
+            <a href="index.html" class="absolute top-4 left-4 z-50 p-3 bg-white/80 rounded-full shadow-lg text-gray-600 hover:text-blue-700 hover:bg-white transition-all duration-300">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <div class="mb-4">
+                <span class="bg-teal-100 text-teal-700 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-teal-200">Kelas 2 SD</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-teal-600 mb-6 tracking-wide uppercase pt-2">Pilih Jumlah Pemain</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <button onclick="setupGame(1)" class="hover-scale bg-white border-2 border-teal-200 hover:border-teal-500 rounded-xl p-4 flex flex-col items-center gap-2 group transition-colors"><i class="fas fa-user text-3xl text-teal-400 group-hover:text-teal-600"></i><span class="font-bold text-gray-700">1 Pemain</span></button>
+                <button onclick="setupGame(2)" class="hover-scale bg-white border-2 border-teal-200 hover:border-teal-500 rounded-xl p-4 flex flex-col items-center gap-2 group transition-colors"><div class="flex gap-1"><i class="fas fa-user text-3xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-3xl text-teal-400 group-hover:text-teal-600"></i></div><span class="font-bold text-gray-700">2 Pemain</span></button>
+                <button onclick="setupGame(3)" class="hover-scale bg-white border-2 border-teal-200 hover:border-teal-500 rounded-xl p-4 flex flex-col items-center gap-2 group transition-colors"><div class="flex gap-1"><i class="fas fa-user text-2xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-2xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-2xl text-teal-400 group-hover:text-teal-600"></i></div><span class="font-bold text-gray-700">3 Pemain</span></button>
+                <button onclick="setupGame(4)" class="hover-scale bg-white border-2 border-teal-200 hover:border-teal-500 rounded-xl p-4 flex flex-col items-center gap-2 group transition-colors"><div class="grid grid-cols-2 gap-1 w-fit"><i class="fas fa-user text-xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-xl text-teal-400 group-hover:text-teal-600"></i><i class="fas fa-user text-xl text-teal-400 group-hover:text-teal-600"></i></div><span class="font-bold text-gray-700">4 Pemain</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 1: SETUP (LOGIN & PENGATURAN) -->
+    <div id="setup-screen" class="hidden fixed inset-0 z-50 overflow-y-auto bg-blue-50/95">
+        <div class="flex min-h-full items-center justify-center p-2 sm:p-4">
+            <div class="setup-container relative bg-white p-3 sm:p-5 rounded-2xl shadow-xl w-full max-w-sm sm:max-w-xl md:max-w-3xl lg:max-w-5xl border-4 border-teal-400 transform transition-all duration-300">
+                <button onclick="backToPlayerSelect()" class="absolute top-2 left-2 z-50 p-3 text-gray-400 hover:text-teal-600 transition-colors rounded-full hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-teal-200"><i class="fas fa-arrow-left text-lg"></i></button>
+                <div class="text-center mb-3 sm:mb-5 pt-2">
+                    <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-teal-600 mb-1 tracking-wide drop-shadow-sm uppercase">DATA PESERTA</h1>
+                    <p id="selected-class-display" class="text-[10px] sm:text-xs text-white font-bold bg-teal-500 inline-block px-3 py-1 rounded-full shadow-sm">KELAS 2</p>
+                </div>
+                <div class="bg-yellow-50 p-2 sm:p-3 rounded-lg border-2 border-yellow-200 mb-3 shadow-sm">
+                    <h3 class="text-xs sm:text-sm font-bold text-yellow-700 mb-2 text-center border-b border-yellow-200 pb-1"><i class="fas fa-school mr-1.5"></i>Data Sekolah & Materi</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-2">
+                        <div>
+                            <label class="block text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 mb-0.5 ml-1">Mata Pelajaran</label>
+                            <select id="subject-select" class="w-full p-2 rounded-lg border border-yellow-400 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-200 text-gray-700 text-xs sm:text-sm transition-shadow cursor-pointer"></select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 mb-0.5 ml-1">Bab / Materi</label>
+                            <select id="chapter-select" class="w-full p-2 rounded-lg border border-yellow-400 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-200 text-gray-700 text-xs sm:text-sm transition-shadow cursor-pointer"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                        <div>
+                            <label class="block text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 mb-0.5 ml-1">Asal Sekolah</label>
+                            <input type="text" id="global-school-name" placeholder="Contoh: SDN Ngadirejo 03" class="w-full p-1.5 rounded-lg border border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200 text-gray-700 placeholder-gray-400 text-xs sm:text-sm transition-shadow">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] sm:text-[10px] uppercase font-bold text-gray-500 mb-0.5 ml-1">Kecamatan</label>
+                            <input type="text" id="global-district" placeholder="Contoh: Kec. Wonoasri" class="w-full p-1.5 rounded-lg border border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-200 text-gray-700 placeholder-gray-400 text-xs sm:text-sm transition-shadow">
+                        </div>
+                    </div>
+                </div>
+                <div id="dynamic-player-form" class="custom-scroll"></div>
+                <div class="mt-4 sm:mt-6 text-center pb-1">
+                    <button onclick="startGame()" id="start-btn" class="w-full sm:w-auto bg-gray-300 text-gray-500 font-bold py-2 sm:py-2.5 px-6 sm:px-12 rounded-full text-sm sm:text-base shadow-lg transform transition-all hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center mx-auto gap-2" disabled><i class="fas fa-play-circle text-base sm:text-lg"></i> MULAI BALAPAN!</button>
+                    <p class="text-[9px] sm:text-[10px] text-gray-400 mt-1.5 animate-pulse" id="btn-hint">*Lengkapi data di atas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: GAME AREA -->
+    <div id="game-screen" class="hidden flex-1 flex flex-col h-full relative">
+        <div class="h-[60%] bg-green-500 relative flex flex-col justify-center border-b-4 sm:border-b-8 border-yellow-400 shadow-inner track-bg">
+            <div class="absolute top-2 left-2 md:left-4 bg-black/40 text-white px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold backdrop-blur-sm z-10 shadow-sm max-w-[40%] truncate border border-white/20">
+                <i class="fas fa-book mr-1 text-yellow-300"></i> <span id="game-subject-display">Mapel</span> : <span id="game-chapter-display">Bab</span>
+            </div>
+            <div class="absolute top-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold border-2 border-white shadow-lg z-30 flex items-center">
+                <i class="fas fa-stopwatch mr-1.5 animate-pulse"></i> <span id="live-timer" class="font-mono text-xs sm:text-sm">00:00</span>
+            </div>
+            <div class="absolute top-2 right-2 md:right-4 bg-black/40 text-white px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold backdrop-blur-sm z-10 shadow-sm max-w-[30%] truncate border border-white/20">
+                 <i class="fas fa-school mr-1 text-yellow-300"></i> <span id="game-school-display">Sekolah</span>
+            </div>
+            <div class="absolute right-6 sm:right-10 top-0 bottom-0 w-3 md:w-4 bg-white flex flex-col justify-center items-center z-0 border-l-2 border-dashed border-gray-400">
+                <div class="h-full w-full bg-gray-200 opacity-50" style="background-image: repeating-linear-gradient(45deg, #444 25%, transparent 25%, transparent 75%, #444 75%, #444), repeating-linear-gradient(45deg, #444 25%, transparent 25%, transparent 75%, #444 75%, #444); background-position: 0 0, 4px 4px; background-size: 8px 8px;"></div> 
+                <span class="text-[8px] sm:text-[10px] font-bold transform -rotate-90 text-gray-600 tracking-widest mt-2">FINISH</span>
+            </div>
+            <div id="track-container" class="absolute inset-0 flex flex-col justify-center w-full h-full"></div>
+        </div>
+        <div id="question-area-container" class="flex-1 relative h-[40%] bg-blue-50 overflow-hidden"></div>
+        <div class="absolute bottom-0 w-full h-4 bg-gray-800/80 flex items-center justify-center text-gray-300 text-[8px] tracking-wide shrink-0 z-30 pointer-events-none backdrop-blur-sm">
+            &copy; 2024 Balap Lari PAI - Fudak Winduko
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: HASIL -->
+    <div id="result-screen" class="hidden absolute inset-0 z-50 bg-black/80 flex items-center justify-center backdrop-blur-sm transition-opacity duration-300 p-4">
+        <div class="bg-white p-6 md:p-8 rounded-3xl text-center max-w-sm sm:max-w-lg w-full shadow-2xl animate-bounce-in border-4 border-yellow-400 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 via-yellow-500 to-blue-500"></div>
+            <div class="mb-4 md:mb-6"><i class="fas fa-trophy text-5xl md:text-6xl text-yellow-400 drop-shadow-md animate-bounce"></i></div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black mb-1 text-gray-800 uppercase tracking-wide">Permainan Selesai!</h2>
+            <p class="text-gray-500 text-xs md:text-sm mb-6">Selamat kepada pemenang</p>
+            <div class="py-4 md:py-6 space-y-2 bg-gray-50 rounded-2xl my-4 border border-gray-100">
+                <h3 class="text-xs md:text-sm font-bold text-gray-400 uppercase tracking-widest">Pemenang</h3>
+                <div id="winner-name" class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-800 uppercase tracking-wider px-2 break-words leading-tight">NAMA</div>
+                <div class="flex justify-center items-center space-x-2 sm:space-x-3 mt-4">
+                    <span class="text-[10px] sm:text-xs font-bold bg-green-100 text-green-700 px-3 py-1.5 rounded-full border border-green-200 flex items-center"><i class="fas fa-clock mr-1.5"></i> <span id="game-time">0</span>s</span>
+                    <span class="text-[10px] sm:text-xs font-bold bg-purple-100 text-purple-700 px-3 py-1.5 rounded-full border border-purple-200 flex items-center"><i class="fas fa-star mr-1.5"></i> <span id="winning-score">0</span> Poin</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <button onclick="location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold py-3 px-4 rounded-xl transition"><i class="fas fa-home mr-1"></i> Menu</button>
+                <button onclick="startGame()" class="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition transform hover:scale-[1.02] active:scale-95"><i class="fas fa-redo-alt mr-1"></i> Main Lagi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7Juqo5i3hd2NtBJWiMrqibz70deNaBnbNFfM7lbcEei43bnLuLuPi45y8PtYkWMp2cA/exec'; 
+        var PLAYER_CONFIG = [
+            { color: 'red', img: 'https://iili.io/fEUZEDG.png', bg: 'bg-red-50', text: 'text-red-600', border: 'border-red-500' },
+            { color: 'blue', img: 'https://iili.io/fEUZhf2.png', bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-500' },
+            { color: 'green', img: 'https://iili.io/fEUZVV4.png', bg: 'bg-green-50', text: 'text-green-600', border: 'border-green-500' },
+            { color: 'purple', img: 'https://iili.io/fEUZIDJ.png', bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-500' }
+        ];
+
+        var selectedClass = "Kelas 2", numPlayers = 2, playersData = [], activeSubject = "", activeChapter = "", gameActive = false, startTime, timerInterval;
+        var FINISH_LINE = 92;
+        var playerSelectScreen = document.getElementById('player-select-screen'), setupScreen = document.getElementById('setup-screen'), gameScreen = document.getElementById('game-screen'), resultScreen = document.getElementById('result-screen'), chapterSelect = document.getElementById('chapter-select'), startBtn = document.getElementById('start-btn');
+
+        var quizDatabase = {
+            "Kelas 2": {
+                "Pendidikan Agama Islam dan Budi Pekerti": {
+                    "BAB 1: Ayo Belajar Al-Qur'an (Surah an-Nās)": [
+                        { q: "Surah an-Nās adalah surah terakhir dalam Al-Qur'an yang berarti ....", options: ["Pembukaan", "Manusia", "Waktu Subuh"], a: 1 },
+                        { q: "Surah an-Nās terdiri dari ... ayat.", options: ["4", "5", "6"], a: 2 },
+                        { q: "\"Qul a'ūżu birabbin ...\" Lanjutan ayat tersebut adalah ....", options: ["Nās", "Falaq", "Ikhlas"], a: 0 },
+                        { q: "Kita diperintahkan memohon perlindungan hanya kepada ....", options: ["Malaikat", "Allah Swt.", "Jin"], a: 1 },
+                        { q: "Kejahatan yang disebutkan dalam surah an-Nās berasal dari godaan ....", options: ["Manusia saja", "Jin dan Manusia", "Hewan buas"], a: 1 },
+                        { q: "\"Maliki ...\" Lanjutan ayat kedua adalah ....", options: ["An-nās", "Al-falaq", "Al-lah"], a: 0 },
+                        { q: "Surah an-Nās diturunkan di kota ....", options: ["Makkah", "Madinah", "Mesir"], a: 1 },
+                        { q: "Arti dari \"Ilāhin-nās\" adalah ....", options: ["Raja manusia", "Sembahan manusia", "Pencipta manusia"], a: 1 },
+                        { q: "Setan menggoda manusia dengan cara membisikkan kejahatan ke dalam ....", options: ["Telinga", "Dada/Hati", "Mata"], a: 1 },
+                        { q: "Huruf hijaiah \"Ba\" jika disambung di awal kalimat bentuknya ....", options: ["Tetap utuh", "Berubah dan titiknya hilang", "Berubah dan titiknya tetap di bawah"], a: 2 },
+                        { q: "Huruf hijaiah yang tidak bisa disambung dengan huruf setelahnya adalah ....", options: ["Ba", "Jim", "Dal"], a: 2 },
+                        { q: "Makharijul huruf artinya ....", options: ["Tempat keluarnya huruf", "Cara menulis huruf", "Harakat huruf"], a: 0 },
+                        { q: "Huruf 'Ain (ع) keluar dari ....", options: ["Bibir", "Tenggorokan", "Hidung"], a: 1 },
+                        { q: "Pesan pokok Surah an-Nās adalah agar kita selalu ....", options: ["Sombong", "Berlindung kepada Allah", "Takut kepada hantu"], a: 1 },
+                        { q: "\"Min syarril waswāsil ...\" Lanjutan ayatnya adalah ....", options: ["Khannās", "Nās", "Falaq"], a: 0 },
+                        { q: "Rajin membaca Al-Qur'an akan mendapatkan ....", options: ["Uang", "Pahala", "Mainan"], a: 1 },
+                        { q: "Huruf Mim (م) keluar dari ....", options: ["Dua bibir", "Lidah", "Tenggorokan"], a: 0 },
+                        { q: "Sebelum membaca Al-Qur'an sebaiknya kita membaca ....", options: ["Hamdalah", "Taawuz dan Basmalah", "Salam"], a: 1 },
+                        { q: "Huruf \"Ro\" (ر) termasuk huruf yang ....", options: ["Bisa disambung di depan", "Tidak bisa disambung dengan huruf setelahnya", "Bisa disambung dengan huruf apa saja"], a: 1 },
+                        { q: "Membaca Al-Qur'an dengan tartil artinya ....", options: ["Cepat-cepat", "Perlahan dan benar tajwidnya", "Sambil bernyanyi"], a: 1 }
+                    ],
+                    "BAB 2: Mari Mengenal Allah Swt.": [
+                        { q: "Al-Hafiz artinya Allah Maha ....", options: ["Mengetahui", "Memelihara", "Melihat"], a: 1 },
+                        { q: "Allah memelihara alam semesta agar tidak ....", options: ["Indah", "Rusak", "Tumbuh"], a: 1 },
+                        { q: "Al-Wali artinya Allah Maha ....", options: ["Melindungi", "Pengasih", "Penyayang"], a: 0 },
+                        { q: "Orang yang beriman hanya memohon perlindungan kepada ....", options: ["Patung", "Pohon besar", "Allah Swt."], a: 2 },
+                        { q: "Al-'Alim artinya Allah Maha ....", options: ["Mendengar", "Melihat", "Mengetahui"], a: 2 },
+                        { q: "Pengetahuan Allah Swt. itu ....", options: ["Terbatas", "Sedikit", "Tidak terbatas/Luas"], a: 2 },
+                        { q: "Cara meneladani Al-'Alim adalah dengan rajin ....", options: ["Belajar", "Tidur", "Makan"], a: 0 },
+                        { q: "Al-Khabir artinya Allah Maha ....", options: ["Teliti/Waspada", "Besar", "Kuat"], a: 0 },
+                        { q: "Allah mengetahui hal yang tampak maupun yang ....", options: ["Terlihat", "Tersembunyi", "Jelas"], a: 1 },
+                        { q: "Bukti Allah Al-Hafiz adalah Allah memelihara ....", options: ["Langit dan Bumi", "Rumah kita", "Mainan kita"], a: 0 },
+                        { q: "Jika kita rajin belajar, kita akan menjadi ....", options: ["Bodoh", "Pandai", "Malas"], a: 1 },
+                        { q: "Allah melindungi orang yang ....", options: ["Jahat", "Beriman", "Sombong"], a: 1 },
+                        { q: "Jumlah Asmaulhusna ada ....", options: ["10", "99", "25"], a: 1 },
+                        { q: "Asmaulhusna artinya nama-nama Allah yang ....", options: ["Baik/Indah", "Buruk", "Biasa"], a: 0 },
+                        { q: "Meminta perlindungan kepada selain Allah disebut ....", options: ["Syirik", "Ibadah", "Sedekah"], a: 0 },
+                        { q: "Kita harus bersyukur karena Allah telah ... kita.", options: ["Membiarkan", "Memelihara dan Melindungi", "Menghukum"], a: 1 },
+                        { q: "Sikap teliti saat mengerjakan ulangan adalah meneladani sifat ....", options: ["Al-Hafiz", "Al-Khabir", "Al-Wali"], a: 1 },
+                        { q: "Allah mengetahui apa yang ada di dalam ... manusia.", options: ["Tas", "Hati", "Saku"], a: 1 },
+                        { q: "Allah Maha Pelindung disebut ....", options: ["Al-Wali", "Al-Hafiz", "Al-Malik"], a: 0 },
+                        { q: "Menjaga kebersihan lingkungan termasuk meneladani sifat ....", options: ["Al-Hafiz", "Al-'Alim", "Al-Khabir"], a: 0 }
+                    ],
+                    "BAB 3: Ayo Berperilaku Terpuji": [
+                        { q: "Islam adalah agama rahmatan lil 'alamin, artinya kasih sayang untuk ....", options: ["Manusia saja", "Seluruh alam", "Hewan saja"], a: 1 },
+                        { q: "Sesama muslim kita adalah ....", options: ["Musuh", "Saudara", "Orang asing"], a: 1 },
+                        { q: "Contoh sikap sayang kepada sesama adalah ....", options: ["Mengejek teman", "Menjenguk teman sakit", "Bertengkar"], a: 1 },
+                        { q: "Empati artinya ....", options: ["Masa bodoh", "Ikut merasakan perasaan orang lain", "Ingin menang sendiri"], a: 1 },
+                        { q: "Jika teman sedang sedih, sikap kita adalah ....", options: ["Menertawakan", "Menghibur", "Membiarkan"], a: 1 },
+                        { q: "Bertutur kata yang lembut berarti berbicara dengan ....", options: ["Kasar", "Teriak", "Sopan dan santun"], a: 2 },
+                        { q: "Berkata lembut kepada orang tua mendatangkan ....", options: ["Pahala", "Dosa", "Masalah"], a: 0 },
+                        { q: "Jujur artinya ....", options: ["Suka bohong", "Lurus hati / berkata apa adanya", "Curang"], a: 1 },
+                        { q: "Lawan kata jujur adalah ....", options: ["Benar", "Bohong/Dusta", "Baik"], a: 1 },
+                        { q: "Anak yang jujur akan ... teman.", options: ["Dijauhi", "Dibenci", "Disukai/Dipercaya"], a: 2 },
+                        { q: "Menemukan uang di jalan sebaiknya ....", options: ["Diambil jajan", "Diserahkan ke guru/orang tua", "Dibuang"], a: 1 },
+                        { q: "Mengerjakan ulangan tidak boleh ....", options: ["Berdoa", "Menyontek", "Berpikir"], a: 1 },
+                        { q: "Berbicara kasar adalah perilaku ....", options: ["Terpuji", "Tercela", "Biasa"], a: 1 },
+                        { q: "Nabi Muhammad saw. selalu berkata ....", options: ["Bohong", "Kasar", "Jujur dan Benar"], a: 2 },
+                        { q: "Jika berbuat salah, kita harus segera ....", options: ["Lari", "Minta maaf", "Sembunyi"], a: 1 },
+                        { q: "Kepada guru di sekolah kita harus ....", options: ["Melawan", "Hormat dan patuh", "Acuh"], a: 1 },
+                        { q: "Sikap empati membuat persaudaraan menjadi ....", options: ["Renggang", "Erat/Kuat", "Putus"], a: 1 },
+                        { q: "\"Berkata yang baik adalah sedekah.\" Ini adalah sabda ....", options: ["Guru", "Presiden", "Nabi Muhammad saw."], a: 2 },
+                        { q: "Membantu orang tua di rumah adalah tanda anak yang ....", options: ["Berbakti", "Nakal", "Malas"], a: 0 },
+                        { q: "Perilaku terpuji akan dicintai oleh ....", options: ["Setan", "Allah Swt.", "Musuh"], a: 1 }
+                    ],
+                    "BAB 4: Alhamdulillah, Aku Bisa Salat": [
+                        { q: "Panggilan tanda masuk waktu salat disebut ....", options: ["Ikamah", "Azan", "Takbir"], a: 1 },
+                        { q: "Orang yang mengumandangkan azan disebut ....", options: ["Imam", "Makmum", "Muazin"], a: 2 },
+                        { q: "Salat fardu sehari semalam ada ... waktu.", options: ["3", "4", "5"], a: 2 },
+                        { q: "\"Hayya 'alas-salāh\" artinya mari kita ....", options: ["Salat", "Menang", "Tidur"], a: 0 },
+                        { q: "Seruan tanda salat akan segera dimulai disebut ....", options: ["Azan", "Ikamah", "Zikir"], a: 1 },
+                        { q: "Salat Subuh terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 0 },
+                        { q: "Salat Magrib terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 1 },
+                        { q: "Salat Isya terdiri dari ... rakaat.", options: ["2", "3", "4"], a: 2 },
+                        { q: "Gerakan salat dimulai dengan ....", options: ["Salam", "Sujud", "Takbiratulihram"], a: 2 },
+                        { q: "Gerakan mengakhiri salat adalah ....", options: ["Rukuk", "Salam", "Iktidal"], a: 1 },
+                        { q: "\"Allahu Akbar\" adalah bacaan ....", options: ["Takbir", "Tahmid", "Tasbih"], a: 0 },
+                        { q: "Surat wajib yang dibaca setiap rakaat salat adalah ....", options: ["Al-Ikhlas", "Al-Fatihah", "An-Nas"], a: 1 },
+                        { q: "Gerakan membungkukkan badan dengan tangan di lutut disebut ....", options: ["Sujud", "Iktidal", "Rukuk"], a: 2 },
+                        { q: "Syarat sah salat salah satunya adalah suci dari ....", options: ["Dosa", "Hadas dan Najis", "Utang"], a: 1 },
+                        { q: "Arah kita menghadap saat salat adalah ....", options: ["Barat", "Timur", "Kiblat (Ka'bah)"], a: 2 },
+                        { q: "\"Subhāna rabbiyal a'lā\" adalah bacaan ketika ....", options: ["Rukuk", "Sujud", "Iktidal"], a: 1 },
+                        { q: "Salat berjamaah pahalanya ... derajat daripada salat sendiri.", options: ["1", "10", "27"], a: 2 },
+                        { q: "Gerakan bangkit dari rukuk disebut ....", options: ["Iktidal", "Sujud", "Duduk"], a: 0 },
+                        { q: "Dalam azan Subuh, ada tambahan kalimat \"As-salātu khairum minan ...\"", options: ["Naum (Tidur)", "'Amal (Kerja)", "La'ib (Main)"], a: 0 },
+                        { q: "Jika mendengar azan, kita harus segera ....", options: ["Tidur", "Pergi ke masjid / Salat", "Makan"], a: 1 }
+                    ],
+                    "BAB 5: Asyiknya Belajar Kisah Nabi Nuh a.s.": [
+                        { q: "Nabi Nuh a.s. adalah rasul utusan ....", options: ["Malaikat", "Raja", "Allah Swt."], a: 2 },
+                        { q: "Nabi Nuh a.s. adalah cicit dari Nabi ....", options: ["Adam a.s.", "Idris a.s.", "Hud a.s."], a: 1 },
+                        { q: "Kaum Nabi Nuh a.s. banyak yang menyembah ....", options: ["Allah", "Berhala (Patung)", "Api"], a: 1 },
+                        { q: "Nabi Nuh a.s. berdakwah selama ... tahun.", options: ["100", "500", "950"], a: 2 },
+                        { q: "Jumlah pengikut Nabi Nuh a.s. hanya sekitar ... orang.", options: ["80", "1000", "10"], a: 0 },
+                        { q: "Allah memerintahkan Nabi Nuh a.s. untuk membuat ....", options: ["Rumah besar", "Kapal besar (Bahtera)", "Menara tinggi"], a: 1 },
+                        { q: "Putra Nabi Nuh a.s. yang durhaka bernama ....", options: ["Kan'an", "Habil", "Qabil"], a: 0 },
+                        { q: "Kaum Nabi Nuh a.s. dihukum Allah dengan azab ....", options: ["Gempa bumi", "Banjir besar", "Hujan batu"], a: 1 },
+                        { q: "Hewan-hewan dinaikkan ke kapal secara ....", options: ["Sendiri-sendiri", "Berpasangan (Jantan & Betina)", "Bergerombol"], a: 1 },
+                        { q: "Sikap Nabi Nuh a.s. ketika diejek kaumnya adalah ....", options: ["Marah", "Sabar", "Membalas"], a: 1 },
+                        { q: "Kan'an tidak mau naik kapal, akhirnya ia ....", options: ["Selamat", "Tenggelam", "Terbang"], a: 1 },
+                        { q: "Nabi Nuh a.s. bekerja keras membuat kapal di atas ....", options: ["Laut", "Bukit/Gunung", "Sungai"], a: 1 },
+                        { q: "Kita meneladani Nabi Nuh a.s. dalam hal ....", options: ["Kekayaan", "Kesabaran dan Kerja Keras", "Ketampanan"], a: 1 },
+                        { q: "Orang yang selamat dari banjir adalah orang yang ....", options: ["Beriman", "Kaya", "Kuat"], a: 0 },
+                        { q: "Nabi Nuh a.s. mengajak kaumnya untuk menyembah ....", options: ["Berhala", "Matahari", "Allah Swt."], a: 2 },
+                        { q: "Pembuatan kapal Nabi Nuh a.s. dibantu oleh ....", options: ["Raja", "Pengikutnya yang setia", "Malaikat saja"], a: 1 },
+                        { q: "Nabi Nuh a.s. adalah nabi urutan ke-....", options: ["2", "3", "4"], a: 1 },
+                        { q: "\"Man jadda wajada\" artinya barang siapa bersungguh-sungguh pasti ....", options: ["Gagal", "Berhasil", "Rugi"], a: 1 },
+                        { q: "Ayah Nabi Nuh a.s. bernama ....", options: ["Lamik", "Azar", "Tarih"], a: 0 },
+                        { q: "Kapal Nabi Nuh terbuat dari ....", options: ["Besi", "Kayu", "Batu"], a: 1 }
+                    ],
+                    "BAB 6: Senang Bisa Membaca Al-Qur'an (Al-Falaq & Al-Kausar)": [
+                        { q: "Al-Falaq artinya ....", options: ["Manusia", "Waktu Subuh", "Gajah"], a: 1 },
+                        { q: "Surah Al-Falaq terdiri dari ... ayat.", options: ["3", "4", "5"], a: 2 },
+                        { q: "\"Min syarri mā ...\" Lanjutan ayat tersebut adalah ....", options: ["Khalaq", "Falaq", "Waqab"], a: 0 },
+                        { q: "Surah Al-Kausar artinya ....", options: ["Nikmat yang banyak", "Pertolongan", "Pembukaan"], a: 0 },
+                        { q: "Surah Al-Kausar adalah surah terpendek yang terdiri dari ... ayat.", options: ["3", "4", "5"], a: 0 },
+                        { q: "\"Inna a'tainākal ...\" Lanjutan ayat tersebut adalah ....", options: ["Wanhar", "Kausar", "Abtar"], a: 1 },
+                        { q: "Dalam Surah Al-Kausar, kita diperintahkan untuk salat dan ....", options: ["Puasa", "Berkurban", "Zakat"], a: 1 },
+                        { q: "Kejahatan malam apabila telah gelap gulita disebutkan dalam surah ....", options: ["Al-Falaq", "Al-Kausar", "Al-Ikhlas"], a: 0 },
+                        { q: "Orang yang membenci Nabi Muhammad saw. akan terputus dari ....", options: ["Keluarga", "Rahmat Allah", "Harta"], a: 1 },
+                        { q: "Surah Al-Falaq dan An-Nas disebut ....", options: ["Al-Mu'awwizatain", "Al-Fatihah", "Al-Baqarah"], a: 0 },
+                        { q: "Membaca huruf dengan mendengung (Gunnah) ditandai dengan tasydid pada huruf ....", options: ["Mim dan Nun", "Ba dan Ta", "Lam dan Ra"], a: 0 },
+                        { q: "Mad Tabi'i dibaca panjang ... harakat.", options: ["1", "2 (1 alif)", "4"], a: 1 },
+                        { q: "Surah Al-Kausar diturunkan di ....", options: ["Madinah", "Makkah", "Yaman"], a: 1 },
+                        { q: "Kita berlindung dari kejahatan tukang sihir yang meniup pada ....", options: ["Lilin", "Buhul-buhul (tali)", "Air"], a: 1 },
+                        { q: "Kita berlindung dari kejahatan orang yang dengki (hasad) apabila ia ....", options: ["Marah", "Dengki", "Tidur"], a: 1 },
+                        { q: "\"Fasalli lirabbika ...\" Lanjutan ayatnya adalah ....", options: ["Wanhar", "Kausar", "Abtar"], a: 0 },
+                        { q: "Cara bersyukur atas nikmat yang banyak adalah dengan ....", options: ["Pamer", "Salat dan Kurban", "Boros"], a: 1 },
+                        { q: "Surah Al-Falaq mengajarkan kita untuk selalu memohon perlindungan kepada ....", options: ["Polisi", "Allah Swt.", "Jimat"], a: 1 },
+                        { q: "Huruf \"Wau\" sukun setelah dammah adalah tanda bacaan ....", options: ["Gunnah", "Qalqalah", "Mad Tabi'i"], a: 2 },
+                        { q: "\"Gāsiqin iżā waqab\" artinya ....", options: ["Malam apabila gelap gulita", "Tukang sihir", "Orang dengki"], a: 0 }
+                    ],
+                    "BAB 7: Mari Mengenal Malaikat-Malaikat Allah": [
+                        { q: "Malaikat diciptakan Allah dari ....", options: ["Api", "Cahaya (Nur)", "Tanah"], a: 1 },
+                        { q: "Jumlah malaikat yang wajib diketahui ada ....", options: ["10", "25", "99"], a: 0 },
+                        { q: "Malaikat adalah makhluk yang selalu ... kepada Allah.", options: ["Membangkang", "Taat/Patuh", "Ragu"], a: 1 },
+                        { q: "Malaikat pembawa wahyu adalah ....", options: ["Jibril", "Mikail", "Israfil"], a: 0 },
+                        { q: "Malaikat pembagi rezeki adalah ....", options: ["Jibril", "Mikail", "Izrail"], a: 1 },
+                        { q: "Malaikat peniup sangkakala (terompet) kiamat adalah ....", options: ["Israfil", "Izrail", "Munkar"], a: 0 },
+                        { q: "Malaikat pencabut nyawa adalah ....", options: ["Jibril", "Izrail (Maut)", "Malik"], a: 1 },
+                        { q: "Malaikat penjaga pintu surga adalah ....", options: ["Ridwan", "Malik", "Atid"], a: 0 },
+                        { q: "Malaikat penjaga pintu neraka adalah ....", options: ["Ridwan", "Malik", "Rakib"], a: 1 },
+                        { q: "Malaikat pencatat amal baik adalah ....", options: ["Rakib", "Atid", "Nakir"], a: 0 },
+                        { q: "Malaikat pencatat amal buruk adalah ....", options: ["Rakib", "Atid", "Munkar"], a: 1 },
+                        { q: "Dua malaikat yang bertanya di alam kubur adalah ....", options: ["Rakib dan Atid", "Munkar dan Nakir", "Jibril dan Mikail"], a: 1 },
+                        { q: "Malaikat tidak makan dan tidak ....", options: ["Ibadah", "Minum", "Taat"], a: 1 },
+                        { q: "Iman kepada malaikat adalah rukun iman ke-....", options: ["1", "2", "3"], a: 1 },
+                        { q: "Sifat malaikat adalah \"Gaib\", artinya ....", options: ["Tidak terlihat mata", "Sangat besar", "Bisa dilihat"], a: 0 },
+                        { q: "Jika kita berbohong, malaikat yang mencatat adalah ....", options: ["Rakib", "Atid", "Jibril"], a: 1 },
+                        { q: "Jika kita bersedekah, malaikat yang mencatat adalah ....", options: ["Rakib", "Atid", "Malik"], a: 0 },
+                        { q: "Malaikat Jibril juga disebut dengan nama ....", options: ["Ruhul Kudus", "Zabaniyah", "Malakul Maut"], a: 0 },
+                        { q: "Malaikat Malik disebut juga ....", options: ["Zabaniyah", "Amin", "Ruhul Amin"], a: 0 },
+                        { q: "Kita meneladani malaikat dengan cara ....", options: ["Sombong", "Taat beribadah", "Malas"], a: 1 }
+                    ],
+                    "BAB 8: Aku Senang Bisa Berakhlak Terpuji": [
+                        { q: "Kebersihan adalah pangkal ....", options: ["Kaya", "Kesehatan", "Pandai"], a: 1 },
+                        { q: "\"Kebersihan sebagian dari ...\"", options: ["Iman", "Islam", "Ihsan"], a: 0 },
+                        { q: "Mandi sebaiknya dilakukan ... kali sehari.", options: ["1", "2", "3"], a: 1 },
+                        { q: "Menggosok gigi dilakukan agar gigi ....", options: ["Putih", "Sehat dan bersih", "Sakit"], a: 1 },
+                        { q: "Memotong kuku sebaiknya dilakukan setiap hari ....", options: ["Jumat", "Sabtu", "Minggu"], a: 0 },
+                        { q: "Hidup rapi artinya segala sesuatu tertata dengan ....", options: ["Berantakan", "Baik dan apik", "Sembarangan"], a: 1 },
+                        { q: "Setelah bangun tidur sebaiknya kita ....", options: ["Langsung main", "Merapikan tempat tidur", "Makan"], a: 1 },
+                        { q: "Pakaian yang sudah dicuci harus ... agar rapi.", options: ["Dijemur", "Disetrika", "Dilipat"], a: 1 },
+                        { q: "Hidup teratur artinya melakukan kegiatan secara ....", options: ["Acak", "Berturut-turut dan disiplin", "Kadang-kadang"], a: 1 },
+                        { q: "Membuang sampah harus di ....", options: ["Sungai", "Jalan", "Tempat sampah"], a: 2 },
+                        { q: "Rambut yang panjang harus ... agar rapi.", options: ["Dibiarkan", "Disisir dan dipangkas", "Diwarnai"], a: 1 },
+                        { q: "Manfaat hidup bersih adalah terhindar dari ....", options: ["Penyakit", "Teman", "Guru"], a: 0 },
+                        { q: "Datang ke sekolah harus ....", options: ["Terlambat", "Tepat waktu", "Bolos"], a: 1 },
+                        { q: "Belajar dan mengaji sebaiknya dilakukan secara ....", options: ["Teratur", "Terpaksa", "Malas-malasan"], a: 0 },
+                        { q: "Lingkungan yang kotor menjadi sarang ....", options: ["Nyamuk dan Penyakit", "Burung", "Ikan"], a: 0 },
+                        { q: "Setelah bermain, mainan harus ....", options: ["Dibiarkan", "Dirapikan kembali", "Dibuang"], a: 1 },
+                        { q: "Makan yang teratur membuat badan ....", options: ["Sakit", "Sehat", "Lemas"], a: 1 },
+                        { q: "Kita mencuci rambut menggunakan ....", options: ["Sabun", "Sampo", "Pasta gigi"], a: 1 },
+                        { q: "Membersihkan kelas dilakukan dengan cara ....", options: ["Piket kelas", "Melihat saja", "Mengotori"], a: 0 },
+                        { q: "Allah menyukai orang yang ....", options: ["Kotor", "Bersih dan menyucikan diri", "Jorok"], a: 1 }
+                    ],
+                    "BAB 9: Ayo Zikir dan Doa Setelah Salat": [
+                        { q: "Zikir artinya ....", options: ["Mengingat Allah", "Meminta", "Tidur"], a: 0 },
+                        { q: "Doa artinya ....", options: ["Pujian", "Permohonan/Meminta", "Lari"], a: 1 },
+                        { q: "Zikir dan doa sebaiknya dilakukan setelah ....", options: ["Makan", "Salat", "Tidur"], a: 1 },
+                        { q: "\"Astaghfirullahal 'azim\" adalah bacaan ....", options: ["Tasbih", "Istigfar", "Tahmid"], a: 1 },
+                        { q: "\"Subhanallah\" adalah bacaan ....", options: ["Tasbih", "Takbir", "Tahlil"], a: 0 },
+                        { q: "\"Alhamdulillah\" adalah bacaan ....", options: ["Tahmid", "Tahlil", "Istigfar"], a: 0 },
+                        { q: "\"Allahu Akbar\" adalah bacaan ....", options: ["Takbir", "Tasbih", "Tahmid"], a: 0 },
+                        { q: "\"La ilaha illallah\" adalah bacaan ....", options: ["Tahlil", "Takbir", "Tahmid"], a: 0 },
+                        { q: "Membaca Tasbih, Tahmid, dan Takbir setelah salat dibaca sebanyak ... kali.", options: ["10", "33", "99"], a: 1 },
+                        { q: "Berdoa dimulai dengan memuji Allah dan membaca ....", options: ["Koran", "Selawat Nabi", "Cerita"], a: 1 },
+                        { q: "Sikap berdoa tangan harus ....", options: ["Diangkat", "Dilipat", "Di bawah"], a: 0 },
+                        { q: "Kita berdoa memohon kebaikan di ....", options: ["Dunia saja", "Akhirat saja", "Dunia dan Akhirat"], a: 2 },
+                        { q: "Doa untuk kedua orang tua diawali dengan \"Rabbighfirli ...\"", options: ["Wa liwālidayya", "Warhamhuma", "Wal muslimin"], a: 0 },
+                        { q: "Arti \"Subhanallah\" adalah ....", options: ["Maha Besar Allah", "Maha Suci Allah", "Segala Puji bagi Allah"], a: 1 },
+                        { q: "Arti \"Alhamdulillah\" adalah ....", options: ["Segala Puji bagi Allah", "Allah Maha Besar", "Tiada Tuhan selain Allah"], a: 0 },
+                        { q: "Berzikir membuat hati menjadi ....", options: ["Gelisah", "Tenang/Tenteram", "Takut"], a: 1 },
+                        { q: "Kita hanya boleh berdoa dan meminta kepada ....", options: ["Malaikat", "Allah Swt.", "Kuburan"], a: 1 },
+                        { q: "\"Rabbana atina fid dunya hasanah\" adalah doa ....", options: ["Sapu jagat", "Makan", "Tidur"], a: 0 },
+                        { q: "Allah akan ... doa hamba-Nya yang sungguh-sungguh.", options: ["Menolak", "Mengabulkan", "Membiarkan"], a: 1 },
+                        { q: "Zikir menjauhkan kita dari sifat ....", options: ["Sabar", "Sombong", "Jujur"], a: 1 }
+                    ],
+                    "BAB 10: Asyiknya Belajar Kisah Ayah Para Nabi": [
+                        { q: "Nabi Ibrahim a.s. disebut sebagai ....", options: ["Bapak para Nabi", "Bapak Manusia", "Raja"], a: 0 },
+                        { q: "Ayah Nabi Ibrahim a.s. bernama ....", options: ["Azar", "Namrud", "Tarih"], a: 0 },
+                        { q: "Raja yang kejam pada masa Nabi Ibrahim a.s. adalah ....", options: ["Fir'aun", "Namrud", "Abrahah"], a: 1 },
+                        { q: "Ayah Nabi Ibrahim a.s. bekerja sebagai pembuat ....", options: ["Roti", "Patung/Berhala", "Baju"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. dilahirkan di ....", options: ["Makkah", "Babilonia", "Mesir"], a: 1 },
+                        { q: "Sejak kecil Nabi Ibrahim a.s. mencari ....", options: ["Mainan", "Tuhannya", "Harta"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. menghancurkan berhala menggunakan ....", options: ["Kapak", "Pedang", "Batu"], a: 0 },
+                        { q: "Hukuman Raja Namrud kepada Nabi Ibrahim a.s. adalah ....", options: ["Dipenjara", "Dibakar hidup-hidup", "Diusir"], a: 1 },
+                        { q: "Saat dibakar, api menjadi ... bagi Nabi Ibrahim a.s.", options: ["Panas", "Dingin", "Merah"], a: 1 },
+                        { q: "Raja Namrud dan tentaranya binasa diserang oleh ....", options: ["Burung Ababil", "Nyamuk", "Semut"], a: 1 },
+                        { q: "Putra Nabi Ibrahim a.s. bernama ....", options: ["Ismail dan Ishaq", "Musa dan Harun", "Hasan dan Husain"], a: 0 },
+                        { q: "Allah memerintahkan Nabi Ibrahim a.s. untuk ... putranya Ismail.", options: ["Mengusir", "Menyembelih", "Memukul"], a: 1 },
+                        { q: "Perintah menyembelih Ismail datang melalui ....", options: ["Surat", "Mimpi", "Teman"], a: 1 },
+                        { q: "Ismail diganti oleh Allah dengan seekor ....", options: ["Unta", "Domba (Kibasy)", "Sapi"], a: 1 },
+                        { q: "Peristiwa penyembelihan ini diperingati sebagai Hari Raya ....", options: ["Idul Fitri", "Idul Adha (Kurban)", "Jumat"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. dan Ismail membangun ....", options: ["Istana", "Ka'bah", "Masjid Nabawi"], a: 1 },
+                        { q: "Sikap Nabi Ibrahim a.s. yang patut diteladani adalah ....", options: ["Sombong", "Taat dan Rela Berkorban", "Penakut"], a: 1 },
+                        { q: "Nabi Ibrahim a.s. adalah nabi urutan ke-....", options: ["5", "6", "7"], a: 1 },
+                        { q: "Ibadah haji meneladani kisah keluarga Nabi ....", options: ["Nuh a.s.", "Ibrahim a.s.", "Musa a.s."], a: 1 },
+                        { q: "Air zam-zam muncul dari hentakan kaki ....", options: ["Nabi Ibrahim", "Nabi Ismail", "Siti Hajar"], a: 1 }
+                    ]
+                }
+            }
+        };
+
+        // --- FUNCTIONS ---
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', (event) => {
+            // Force Class 2 Selection on Load
+            document.getElementById('selected-class-display').textContent = selectedClass.toUpperCase();
+            populateSubjects();
+            populateChapters();
+        });
+
+        function populateSubjects() {
+            var subjectSelect = document.getElementById('subject-select');
+            subjectSelect.innerHTML = '';
+            var subjects = Object.keys(quizDatabase[selectedClass] || {});
+            
+            if (subjects.length === 0) {
+                var opt = document.createElement('option');
+                opt.value = "Demo Subject"; opt.textContent = "Demo Subject";
+                subjectSelect.appendChild(opt);
+            } else {
+                subjects.forEach(function(sub) {
+                    var opt = document.createElement('option');
+                    opt.value = sub; opt.textContent = sub;
+                    subjectSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function setupGame(count) {
+            numPlayers = count;
+            renderSetupForm();
+            playerSelectScreen.classList.add('hidden');
+            setupScreen.classList.remove('hidden');
+        }
+
+        function renderSetupForm() {
+            var container = document.getElementById('dynamic-player-form');
+            container.innerHTML = '';
+            
+            if (numPlayers <= 2) {
+                container.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4";
+            } else {
+                container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-[220px] sm:max-h-none overflow-y-auto sm:overflow-visible pr-1 border-t border-b border-gray-100 py-2 custom-scroll";
+            }
+
+            for (var i = 0; i < numPlayers; i++) {
+                var cfg = PLAYER_CONFIG[i];
+                var html = `
+                <div class="${cfg.bg} p-2 sm:p-3 rounded-lg md:rounded-xl border-2 border-${cfg.color}-200 shadow-sm relative overflow-hidden group hover:border-${cfg.color}-300 transition-all hover:shadow-md">
+                    <div class="absolute top-0 right-0 p-1.5 sm:p-2 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <img src="${cfg.img}" class="w-10 h-10 sm:w-14 sm:h-14 object-contain">
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-bold ${cfg.text} mb-1.5 flex items-center">
+                        <span class="bg-${cfg.color}-600 text-white w-5 h-5 rounded-full flex items-center justify-center mr-1.5 text-[10px] shadow-sm">P${i+1}</span>
+                        Pemain ${i+1}
+                    </h3>
+                    <div class="space-y-1 relative z-10">
+                        <label class="block text-[9px] sm:text-[10px] font-bold ${cfg.text.replace('600','400')} ml-1">Nama Lengkap</label>
+                        <input type="text" id="p${i+1}-name" placeholder="Nama..." class="player-input w-full p-1.5 rounded-lg border border-${cfg.color}-200 focus:border-${cfg.color}-400 focus:ring-2 focus:ring-${cfg.color}-100 outline-none transition-all text-gray-700 font-medium text-xs sm:text-sm">
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            }
+
+            document.querySelectorAll('.player-input').forEach(function(input) { input.addEventListener('input', checkForm) });
+            checkForm();
+        }
+
+        function populateChapters() {
+            var subjectName = document.getElementById('subject-select').value;
+            var chapterSelect = document.getElementById('chapter-select');
+            chapterSelect.innerHTML = '';
+
+            var chapters = Object.keys(quizDatabase[selectedClass]?.[subjectName] || {"Demo Bab": []});
+            chapters.forEach(function(chap) {
+                var opt = document.createElement('option');
+                opt.value = chap; opt.textContent = chap;
+                chapterSelect.appendChild(opt);
+            });
+        }
+
+        function backToPlayerSelect() {
+            playerSelectScreen.classList.remove('hidden');
+            setupScreen.classList.add('hidden');
+        }
+
+        function checkForm() {
+            var schoolName = document.getElementById('global-school-name').value.trim();
+            var district = document.getElementById('global-district').value.trim();
+            var playersFilled = true;
+            
+            for(var i=1; i<=numPlayers; i++) {
+                if(!document.getElementById(`p${i}-name`).value.trim()) playersFilled = false;
+            }
+
+            var allFilled = schoolName && district && playersFilled;
+            startBtn.disabled = !allFilled;
+            
+            if(allFilled) {
+                startBtn.classList.remove('bg-gray-300', 'text-gray-500');
+                startBtn.classList.add('bg-gradient-to-r', 'from-teal-500', 'to-teal-600', 'text-white');
+                document.getElementById('btn-hint').classList.add('hidden');
+            } else {
+                startBtn.classList.add('bg-gray-300', 'text-gray-500');
+                startBtn.classList.remove('bg-gradient-to-r', 'from-teal-500', 'to-teal-600', 'text-white');
+                document.getElementById('btn-hint').classList.remove('hidden');
+            }
+        }
+
+        function shuffleArray(array) {
+            if(!array) return [];
+            var arrCopy = [...array];
+            for (var i = arrCopy.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                [arrCopy[i], arrCopy[j]] = [arrCopy[j], arrCopy[i]];
+            }
+            return arrCopy;
+        }
+
+        function startGame() {
+            activeSubject = document.getElementById('subject-select').value;
+            activeChapter = chapterSelect.value;
+            
+            var rawQuestions = quizDatabase[selectedClass]?.[activeSubject]?.[activeChapter];
+            var sourceQuestions = rawQuestions || [{q: "Soal tidak tersedia", options: ["A","B","C"], a: 0}];
+
+            var schoolVal = document.getElementById('global-school-name').value;
+            var districtVal = document.getElementById('global-district').value;
+
+            playersData = [];
+            for(var i=0; i<numPlayers; i++) {
+                playersData.push({
+                    id: i,
+                    name: document.getElementById(`p${i+1}-name`).value,
+                    school: schoolVal,
+                    city: districtVal,
+                    score: 0,
+                    progress: 2,
+                    qIndex: 0,
+                    questions: shuffleArray(sourceQuestions),
+                    finished: false,
+                    config: PLAYER_CONFIG[i]
+                });
+            }
+
+            // Render UI
+            var trackContainer = document.getElementById('track-container');
+            trackContainer.innerHTML = '';
+            var trackHeight = 100 / numPlayers;
+
+            playersData.forEach(function(p, idx) {
+                var html = `
+                <div class="relative w-full border-b border-white/20 flex items-center px-2 md:px-4 group" style="height: ${trackHeight}%">
+                    <div class="absolute left-0 text-white font-bold text-[10px] sm:text-xs bg-${p.config.color}-600 px-2 py-1 rounded-r shadow z-10">P${idx+1}</div>
+                    <div id="runner-${idx}" class="runner absolute z-20 flex flex-col items-center transition-all duration-500" style="left: 2%; top: 50%; transform: translateY(-50%);">
+                        <img src="${p.config.img}" class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain drop-shadow-2xl">
+                        <div class="text-[8px] sm:text-[10px] bg-white/90 backdrop-blur px-2 rounded-full text-center -mt-2 text-black font-bold truncate max-w-[80px] border-2 ${p.config.border} shadow-sm">${p.name}</div>
+                    </div>
+                </div>`;
+                trackContainer.innerHTML += html;
+            });
+
+            var qContainer = document.getElementById('question-area-container');
+            qContainer.innerHTML = '';
+            qContainer.className = "flex-1 flex flex-row relative h-[40%] overflow-hidden"; 
+
+            playersData.forEach(function(p, idx) {
+                var borderClass = (idx < numPlayers - 1) ? "border-r-2 sm:border-r-4 border-gray-300" : "";
+                var titleSize = numPlayers > 2 ? "text-[8px] sm:text-[10px]" : "text-[10px] sm:text-sm";
+                var scoreSize = numPlayers > 2 ? "text-[8px] sm:text-[10px]" : "text-[9px] sm:text-xs";
+                var qTextSize = numPlayers > 2 ? "text-[8px] sm:text-[10px]" : "text-[10px] sm:text-xs md:text-sm";
+                var btnText = numPlayers > 2 ? "text-[8px]" : "text-[10px] sm:text-xs";
+
+                var html = `
+                <div class="flex-1 ${p.config.bg} ${borderClass} p-1 flex flex-col justify-between relative overflow-hidden min-w-0">
+                    <div class="flex justify-between items-center mb-1 bg-white/50 p-1 rounded">
+                        <span class="font-bold ${p.config.text} truncate mr-1 ${titleSize} flex-1"><i class="fas fa-user mr-1"></i> P${idx+1}</span>
+                        <span class="bg-${p.config.color}-100 text-${p.config.color}-800 px-1 py-0.5 rounded-full ${scoreSize} font-bold whitespace-nowrap border border-${p.config.color}-200">Skor: <span id="score-${idx}">0</span></span>
+                    </div>
+                    <div id="q-box-${idx}" class="flex-1 flex flex-col overflow-y-auto no-scrollbar justify-start">
+                        <div class="bg-white p-1.5 rounded-lg shadow-sm mb-1 border-l-2 sm:border-l-4 border-${p.config.color}-500 min-h-[30px] sm:min-h-[40px] flex items-center justify-center shrink-0">
+                            <p id="q-text-${idx}" class="${qTextSize} text-center font-medium text-gray-800 leading-snug">...</p>
+                        </div>
+                        <div id="options-${idx}" class="grid grid-cols-1 gap-1 w-full"></div>
+                    </div>
+                    <div id="feedback-${idx}" class="h-4 sm:h-5 flex items-center justify-center font-bold ${btnText} mt-0.5 opacity-0 transition-opacity bg-white/90 rounded backdrop-blur-sm shadow-sm absolute bottom-1 left-1 right-1 pointer-events-none z-20"></div>
+                </div>`;
+                qContainer.innerHTML += html;
+            });
+
+            document.getElementById('game-subject-display').textContent = activeSubject;
+            document.getElementById('game-chapter-display').textContent = activeChapter;
+            document.getElementById('game-school-display').textContent = schoolVal;
+
+            setupScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+
+            gameActive = true;
+            startTime = new Date();
+            startTimer();
+            playersData.forEach(function(p, idx) { loadQuestion(idx) });
+        }
+
+        function startTimer() {
+            var timerEl = document.getElementById('live-timer');
+            timerEl.textContent = "00:00";
+            clearInterval(timerInterval);
+            timerInterval = setInterval(function() {
+                if(!gameActive) return;
+                var now = new Date();
+                var diff = Math.floor((now - startTime) / 1000);
+                var m = Math.floor(diff / 60).toString().padStart(2, '0');
+                var s = (diff % 60).toString().padStart(2, '0');
+                timerEl.textContent = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function loadQuestion(pIdx) {
+            if(!gameActive) return;
+            var p = playersData[pIdx];
+            if(p.finished) return;
+
+            if (p.qIndex >= p.questions.length) p.qIndex = 0;
+            
+            var currentQ = p.questions[p.qIndex];
+            document.getElementById(`q-text-${pIdx}`).textContent = `${p.qIndex + 1}. ${currentQ.q}`;
+            var optsDiv = document.getElementById(`options-${pIdx}`);
+            optsDiv.innerHTML = '';
+            
+            currentQ.options.forEach(function(opt, idx) {
+                var btn = document.createElement('button');
+                var textSize = numPlayers > 2 ? 'text-[7px] sm:text-[9px] leading-tight' : 'text-[10px] sm:text-xs';
+                var padding = numPlayers > 2 ? 'p-1' : 'p-1.5';
+                
+                btn.className = `w-full text-left ${padding} rounded border border-gray-100 hover:bg-gray-50 ${textSize} font-medium transition-all duration-200 shadow-sm mb-0.5`;
+                btn.classList.add(`hover:border-${p.config.color}-300`, `hover:text-${p.config.color}-700`);
+                
+                btn.innerHTML = `<span class="font-bold mr-1 opacity-50">${String.fromCharCode(65+idx)}.</span> ${opt}`;
+                btn.onclick = function() { checkAnswer(pIdx, idx, currentQ.a) };
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(pIdx, sIdx, cIdx) {
+            if(!gameActive) return;
+            var p = playersData[pIdx];
+            if(p.finished) return;
+
+            var optsDiv = document.getElementById(`options-${pIdx}`);
+            var buttons = optsDiv.getElementsByTagName('button');
+            for(var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                btn.disabled = true; 
+                btn.classList.remove('hover:bg-gray-50', 'hover:border-red-300', 'hover:text-red-700', 'hover:border-blue-300', 'hover:text-blue-700', 'hover:border-green-300', 'hover:text-green-700', 'hover:border-purple-300', 'hover:text-purple-700');
+                
+                if (sIdx !== cIdx && i === cIdx) {
+                    btn.classList.remove('border-gray-100');
+                    btn.classList.add('bg-green-200', 'border-green-500', 'text-green-800', 'font-bold'); 
+                }
+            }
+
+            var selectedBtn = buttons[sIdx];
+            var fb = document.getElementById(`feedback-${pIdx}`);
+            
+            if (sIdx === cIdx) {
+                selectedBtn.classList.remove('border-gray-100');
+                selectedBtn.classList.add('bg-green-500', 'border-green-600', 'text-white', 'font-bold', 'shadow-md');
+                fb.innerHTML = "<i class='fas fa-check-circle mr-1'></i> Benar!";
+                fb.className = `h-4 sm:h-5 flex items-center justify-center font-bold text-[8px] sm:text-xs mt-0.5 opacity-100 text-white bg-green-500 rounded absolute bottom-1 left-1 right-1 z-20 shadow-lg`;
+                
+                p.score++;
+                document.getElementById(`score-${pIdx}`).textContent = p.score;
+                p.progress += 6; 
+                if(p.progress >= FINISH_LINE) {
+                    p.progress = FINISH_LINE;
+                    document.getElementById(`runner-${pIdx}`).style.left = p.progress + '%';
+                    p.finished = true;
+                    finishGame(pIdx); 
+                } else {
+                    document.getElementById(`runner-${pIdx}`).style.left = p.progress + '%';
+                }
+            } else {
+                selectedBtn.classList.remove('border-gray-100');
+                selectedBtn.classList.add('bg-red-500', 'border-red-600', 'text-white', 'font-bold', 'shadow-md');
+                fb.innerHTML = "<i class='fas fa-times-circle mr-1'></i> Salah!";
+                fb.className = `h-4 sm:h-5 flex items-center justify-center font-bold text-[8px] sm:text-xs mt-0.5 opacity-100 text-white bg-red-500 rounded absolute bottom-1 left-1 right-1 z-20 shadow-lg`;
+            }
+            
+            setTimeout(function() {
+                fb.style.opacity = 0;
+                p.qIndex++;
+                if(!p.finished) loadQuestion(pIdx);
+            }, 1000); 
+        }
+
+        function sendDataToSheet(winnerData, duration) {
+            if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('GANTI_DENGAN')) return;
+
+            var payload = {
+                nama: winnerData.name,
+                sekolah: winnerData.school,
+                jenis: selectedClass + " - " + activeSubject + " - " + activeChapter,
+                level: selectedClass,
+                status: "Pemenang (Melawan " + (numPlayers-1) + " orang)",
+                waktu: duration,
+                action: 'save_score'
+            };
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(function(err) { console.error(err) });
+        }
+
+        function finishGame(winIdx) {
+            gameActive = false;
+            clearInterval(timerInterval);
+            var duration = Math.floor((new Date() - startTime) / 1000);
+            var winner = playersData[winIdx];
+            
+            sendDataToSheet(winner, duration);
+
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            var winnerEl = document.getElementById('winner-name');
+            winnerEl.textContent = winner.name.toUpperCase();
+            winnerEl.className = `text-2xl sm:text-3xl md:text-4xl font-black ${winner.config.text} uppercase tracking-wider px-2 break-words leading-tight drop-shadow-sm`;
+            
+            document.getElementById('game-time').textContent = duration;
+            document.getElementById('winning-score').textContent = winner.score;
+        }
+        
+        // --- EVENT LISTENERS ---
+        document.getElementById('global-school-name').addEventListener('input', checkForm);
+        document.getElementById('global-district').addEventListener('input', checkForm);
+        document.getElementById('subject-select').addEventListener('change', populateChapters);
+    </script>
+</body>
+</html>
